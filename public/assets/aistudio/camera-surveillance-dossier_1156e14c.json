@@ -1,0 +1,39 @@
+{
+  "dossierTitle": "Camera Surveillance & Smart Home Intrusion Dossier",
+  "generatedAt": "2026-12-14T03:39:11.763Z",
+  "cameraPlatforms": [
+    {
+      "id": "cam-nest",
+      "platform": "Google Nest & Google Home",
+      "linkedAccounts": "k46510749@gmail.com · skiplarson11@gmail.com · pmackmanog55@gmail.com",
+      "vulnerabilityOrVector": "Dual-roster split: Google Home \"Home members\" and legacy Nest \"Family & Guests\" maintain separate access lists; anyone with Full Access in legacy Nest can invite/remove viewers.",
+      "exposureScope": "Live indoor/outdoor camera streams, microphone audio, thermostat occupancy sensors, Wi-Fi network topology, and Nest Aware event history.",
+      "subpoenaAndRemediation": "Subpoena Google LLC for Nest/Home member invite logs & viewer IP addresses; audit BOTH Google Home app > Settings > Home members AND legacy Nest app > Settings > Family & Guests."
+    },
+    {
+      "id": "cam-apple-home",
+      "platform": "Apple Home (HomeKit Secure Video)",
+      "linkedAccounts": "mackenzypaul@icloud.com · paul.j24@icloud.com · mackenzypaul+enterprise@icloud.com",
+      "vulnerabilityOrVector": "Home invitations & Apple Family Sharing grant persistent remote camera/accessory control across Apple TV/HomePod hubs even after iPhone swaps.",
+      "exposureScope": "HomeKit camera live feeds, motion snapshots, door/lock states, and occupant presence automations.",
+      "subpoenaAndRemediation": "Subpoena Apple Inc. for HomeKit home-share participant lists & iCloud relay access IPs; remove all unverified People in Home App > Home Settings."
+    },
+    {
+      "id": "cam-ubox",
+      "platform": "UBox Smart Camera Platform",
+      "linkedAccounts": "Victim compromised Gmail / iCloud email & phone-number bindings",
+      "vulnerabilityOrVector": "P2P cloud UID sharing and QR-code device sharing persist independently of phone carrier changes once bound to an email login or secondary viewer account.",
+      "exposureScope": "Real-time remote camera panning/viewing, two-way audio, and cloud/TF-card motion alerts.",
+      "subpoenaAndRemediation": "Perform factory hardware reset on camera units using a clean non-compromised email; request UBox server viewer/UID login audit logs."
+    },
+    {
+      "id": "cam-alfred",
+      "platform": "Alfred Camera (Mobile/Dedicated Viewer)",
+      "linkedAccounts": "Google Sign-In OAuth (k46510749@gmail.com / skiplarson11@gmail.com)",
+      "vulnerabilityOrVector": "Uses Google Sign-In OAuth and \"Trust Circle\" sharing; an attacker holding a Windows PC or Mac OS Safari Google session or legacy iPhone XR can view or re-pair camera nodes silently.",
+      "exposureScope": "Continuous mobile-device or webcam surveillance feed, motion-triggered recordings, and remote siren/audio.",
+      "subpoenaAndRemediation": "Revoke Alfred Camera inside myaccount.google.com/linkedapps; remove all Trust Circle members and decommission legacy iPhone XR units."
+    }
+  ],
+  "loggedEvents": []
+}

@@ -1,0 +1,19 @@
+﻿Google Family Link is a parental control service designed to help you supervise a child's Google account and their activity on Android and ChromeOS devices. It provides a suite of tools for managing digital habits, privacy, and safety.
+Key Data and Oversight Features
+As a parent, you can use the Family Link app to view and manage several types of information regarding your child's supervised account:
+* Device Activity: You can view an activity dashboard that shows which apps your child uses most and for how long.
+* Location: You can track the real-time location of your child's signed-in and active Android device on a map. You can also receive notifications when they arrive at or leave specific locations.
+* App & Content Management:
+   * You can approve or reject app downloads and purchases from the Google Play Store.
+   * You can manage permissions for apps (e.g., access to the camera, microphone, or contacts).
+   * You can block or limit access to certain apps.
+* Screen Time Controls: You can set daily total screen time limits and schedule "downtime" when the device will lock.
+* Account Settings: You have the ability to reset your child’s password, edit their personal information (like name or birthdate), or delete their account if necessary.
+* Privacy & Filters: You can manage parental controls for Google services, such as enabling SafeSearch for Google Search or Restricted Mode for YouTube.
+### Important Limitations
+* YouTube Visibility: Family Link provides limited oversight for the standard YouTube app; it does not give you a searchable history of specific videos watched or searches made within that app.
+* Cross-Platform Limits: While parents can use an iOS or Android device to supervise, the child’s supervised device must generally be Android or ChromeOS.
+* Data Collection: Google collects various data points to provide these services, including device information (model, carrier), activity logs (search terms, app usage), location data, and audio information if voice commands are used.
+You can manage these settings and view your child's activity by opening the Family Link app on your own device and selecting your child's profile.
+How to set up and use Google Family Link
+This video provides a practical, step-by-step tutorial on how to navigate the Family Link app and configure the various parental controls mentioned above.

@@ -1,0 +1,8 @@
+{
+  "name": "Remix Federal Cyber-Forensic Master Dossier",
+  "description": "Consolidated investigative dossier documenting cross-platform account compromises, carrier SIM fraud, developer control-plane abuse, IoT surveillance exposure, location telemetry, and multi-bank/iTunes financial fraud.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

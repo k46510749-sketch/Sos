@@ -1,0 +1,51 @@
+{
+  "id": "cus_Tiq8OBkSmInTTG",
+  "object": "customer",
+  "additional_emails": {
+    "cc": [],
+    "to": []
+  },
+  "address": {
+    "city": "Brooklyn",
+    "country": "US",
+    "line1": "9302 Kings Highway",
+    "line2": "",
+    "postal_code": "11212",
+    "state": "NY"
+  },
+  "balance": 0,
+  "created": 1767422223,
+  "currency": null,
+  "customer_account": null,
+  "default_currency": null,
+  "default_source": null,
+  "delinquent": false,
+  "description": null,
+  "discount": null,
+  "email": "skiplarson11@gmail.com",
+  "invoice_prefix": "PBKVXS0S",
+  "invoice_settings": {
+    "custom_fields": null,
+    "default_payment_method": null,
+    "footer": null,
+    "rendering_options": null
+  },
+  "livemode": true,
+  "metadata": {
+    "account_ref": "3dca0bf4-cae1-46de-845d-6a14b4099985",
+    "account_ref_status": "provisioned",
+    "account_reftype": "chatgpt_account_id",
+    "promotion_campaign_id": "plus-1-month-free",
+    "system": "chatgpt",
+    "user_ref": "user-Xs2gL6pOpcKH16L8KkQYP0Du",
+    "user_reftype": "chatgpt_user_id"
+  },
+  "name": "Mackenzy Paul",
+  "next_invoice_sequence": 1,
+  "phone": null,
+  "preferred_locales": [],
+  "risk_details": null,
+  "shipping": null,
+  "tax_exempt": "none",
+  "test_clock": null
+}

@@ -1,0 +1,423 @@
+﻿Complete Audit Guide to Finding Every File, Video, Photo, Family Link, Share, and Extension in Your Google Cloud
+Neither this report nor Gemini's live @Google Workspace connected app can automatically pull a complete inventory of your cloud data, videos, photos, Family Link connections, sharing permissions, or extensions. Even inside an active Gemini session signed in to your own account, Google restricts @Google Workspace to text-based retrieval and task actions across six services—Gmail, Google Docs, Google Drive, Google Tasks, Google Keep, and Google Calendar1. By design, @Google Workspace cannot access pictures or videos stored in Google Drive, cannot read comments or embedded images inside Docs or Gmail, cannot count items or report storage space in Drive or Gmail, and does not extend to separate services or account management hubs such as Google Photos, Family Link, Drive sharing rosters, device backups, third-party OAuth connections, or browser extensions1.
+Because Google separates your cloud footprint across isolated vaults, permission panels, and account identities, uncovering every asset and connection requires auditing three core areas directly inside your Google Account. First, Google Account Dashboard and Google Takeout give you a master product summary and downloadable archive of data you own3, though standard Takeout omits seven major categories—including shared files, Workspace Shared Drives, hidden app folders, and separate AI agent or YouTube Brand Account identities3. Second, Google Drive, Google Photos, Gmail, YouTube, Chrome Sync, and device backup consoles each hold concealed storage zones—such as orphaned Drive files, Google Photos' Locked Folder, Unsupported Videos, and encrypted Android or WhatsApp backups—that never surface in routine searches9. Third, Family Link, eight individual sharing surfaces, and six separate extension, app, and script registries must be inspected one by one to reveal every person, device, automation trigger, and AI agent connected to your data14.
+The matrix below maps all ten domains in your request against the four discovery pathways Google provides, pinpointing exactly where Gemini extensions stop and where direct manual auditing is required.
+  
+
+Two architectural boundaries drive the blind spots above. First, Gemini separates Google Workspace from Google Photos. Searching photos and videos inside Gemini requires the separate @Google Photos gallery app connection, which Google's official Help documentation restricts to personal Google Accounts aged 18 or older in supported regions (excluding some U.S. regions) with Gemini History, Face Groups (with your own face selected), and Estimate missing locations turned on2; community troubleshooting reports further note that labeling your face group "Me", enabling the Web & App Activity Chrome/app-activity sub-setting, and turning on Gmail Smart Features may also be required for the connection to appear20. Crucially, @Google Photos is unavailable on work, school, and Family Link supervised accounts, and even on eligible personal accounts it cannot view Locked Folder items or Unsupported Videos2. Likewise, Google's beta Personal Intelligence feature (connecting Gmail, Photos, YouTube, and Search) is limited to U.S. Google AI Pro and AI Ultra personal subscribers and is not available on Google Workspace business or education plans23.
+Second, your account type controls both what features exist and who holds audit authority. Consumer personal accounts (@gmail.com) support Family Groups, Family Link, Google One shared storage, and self-service Takeout24. Organizational Google Workspace accounts (work or school domains) cannot join Family Groups or be supervised by Family Link, and domain administrators can disable Takeout, block third-party OAuth apps, audit activity across the organization, and prevent users from deleting Gemini Apps chats3. Confirm which account type you are inspecting—and repeat this audit for every Google Account you own, as misplaced files often reside under a secondary sign-in29.
+Architecture of Your Google Cloud and Master Data Inventory
+Cloud audits frequently miss files because Google does not store your account inside one unified folder tree. Instead, a single Google Account serves as an identity hub linked to four structurally separated storage vaults, surrounded by sharing channels, external app registries, and signed-in device sessions. Google Drive and Google Photos stopped syncing automatically on July 10, 2019, meaning media backed up to Photos since then does not automatically appear in Drive, and media uploaded to Drive does not automatically appear in Photos (though manual copying from Drive to Photos or Drive for desktop computer backups remain separate workflows)31. In addition, YouTube videos uploaded under a Brand Account and files owned by a Google AI agent operate under separate account identities excluded from standard personal Takeout archives3, while Google Maps Timeline saves location history primarily on each device with only an optional encrypted cloud backup34.
+  
+
+Before diving into individual apps, complete a three-step Master Inventory to map every Google product holding data under your account and generate a verifiable offline copy of everything you own.
+1. Pull Your Product-by-Product Summary in Google Dashboard: Sign in and open myaccount.google.com/dashboard (or navigate from myaccount.google.com > Data & privacy > Data from apps and services you use > Content saved from Google services)4. Expand every service card—including Gmail, Drive, Photos, Calendar, Contacts, YouTube, Chrome (where community support guides note you can confirm synced bookmark and password counts), and Android—to see which services actively store data on your account4. Community reports also caution that the Dashboard's Photos count can exceed your camera roll total because it aggregates album records and images posted across other Google services38.
+2. Audit Activity Logs, Data Share Requests, and Location History: Open myactivity.google.com to inspect Web & App Activity (searches, synced Chrome history, app interactions, and voice recordings) and Gemini Apps Activity (myactivity.google.com/product/gemini, covering prompts, file uploads, and Gemini Live audio, video, and screenshares)40. Click Other Google activity in the left menu to reveal hidden logs such as Voice and Face Match enrollment audio, Google Play activity, Assistant Routines, and Location History43; Google Activity also records Data share requests, giving you a history of data copies sent to third-party services47. Keep in mind that turning off Google Maps Timeline does not delete previously saved Timeline data on other signed-in devices, nor does it stop general area and IP location logging inside Web & App Activity34.
+3. Create Clean, Segmented Archives via Google Takeout: Open takeout.google.com in an Incognito or Private window signed in exclusively to the target account so browser sessions do not mix personal and work/school accounts3. If your account owns an eligible Google AI agent, check the top data-type selector: "Your Account data" downloads personal files, whereas "Your agent's data" must be exported separately via email because AI agents carry separate identities and do not appear inside personal exports or on Takeout's exports management page3. University IT migration guides recommend clicking Deselect all and running separate exports for massive services (one each for Google Photos, Drive, Gmail, and remaining products), because an error in a single service cancels a bundled export7. Choose .zip format (.tgz archives cannot store Unicode filenames) and the 50 GB maximum file size to reduce splitting3. Download your archives promptly: links expire in roughly 7 days, each archive allows a maximum of 5 downloads, and accounts enrolled in the Advanced Protection Program face a mandatory 2-day scheduling delay with recurring exports disabled3.
+When exporting Google Photos via Takeout, two operational habits prevent missing or duplicated media. First, as Google Photos Community product experts note, click All photo albums included > Deselect all and select only the automatic year folders (Photos from 2020, Photos from 2021, etc.) rather than both year folders and custom albums; year folders already contain every master photo and video, whereas selecting both produces massive duplicate copies52. Second, because multi-part Takeout archives split album folders, media files, and companion .json metadata sidecars (which store Google Photos descriptions, edits, and added locations) across separate .zip parts, extract all downloaded parts into one single destination folder and choose Merge when prompted so every photo reunites with its metadata52.
+Never rely on Takeout alone as proof of a complete cloud inventory. Takeout is strictly an owned-data export tool—not a deleted-data recovery tool and not a mirror of shared or hidden containers59.
+
+
+Cloud Data Category
+	Included in Standard Takeout?
+	Critical Exclusion or Caveat
+	How to Audit or Capture What Takeout Misses
+	My Drive & Synced Computers Folders
+	Yes (owned files only)7
+	Google Docs, Sheets, and Slides convert to Office formats (formatting and formulas may shift); sharing permissions do not transfer7.
+	Verify converted files locally; audit active sharing directly in Drive via search operators7.
+	Shared with me Files & Folders
+	No6
+	Excluded even if you created shortcuts inside My Drive61.
+	Open Drive > Shared with me and download folders manually (if the owner permits downloads)61.
+	Workspace Shared drives (Team Drives)
+	No7
+	Owned by the organization rather than your individual user account65.
+	Download via Drive web or Drive for desktop, move/copy to My Drive (if Manager), or use Admin Data Export48.
+	Hidden App Data (appDataFolder)
+	No5
+	Hidden from Drive's file list and completely inaccessible to Takeout5.
+	Open drive.google.com > Settings > Manage apps to view storage footprint or delete8.
+	Google Photos Shared Albums & Locked Folder
+	Partial56
+	Excludes photos others added to shared albums, unsaved Partner Sharing items, and local-only (unbacked-up) Locked Folder items50. Community reports note backed-up Locked Folder items export in a Locked Folder ZIP directory, whereas Google's official Transfer tool explicitly excludes Locked Folder, Trash, Motion/Live video parts, and broken videos50.
+	Save others' shared album media first; inspect photos.google.com/lockedfolder and /unsupportedvideos directly13.
+	YouTube Brand Accounts & Copyrighted Videos
+	No (under personal account)3
+	Brand Account channels require switching to that Brand Account before running Takeout; videos with copyright claims cannot be downloaded3.
+	Switch to each Brand Account in YouTube/Takeout and export separately3.
+	AI Agent Files & Google Groups
+	No (under personal export)3
+	AI agent files require choosing Your agent's data (owners only, email-only); Google Group archives are restricted to Group owners3.
+	Run a separate Your agent's data Takeout export; request Group archives from the Group owner3.
+	Permanently Deleted & In-Transition Data
+	No3
+	Cannot recover permanently deleted items or data actively being deleted; no custom date-range filter exists; Photos Transfer also skips Trash3.
+	Inspect and restore from every service's Trash folder before retention deadlines expire59.
+	Locating Every File, Video, Photo, Backup, and Hidden Vault
+Inspect your Trash folders and expiring device backups first, because several retention clocks are shorter than widely assumed. In September 2026, Google updated its official Google Photos Help documentation to reduce Trash retention for backed-up photos and videos from 60 days down to 30 days—matching non-backed-up Android deletions—and began rolling out in-app notices, with tech press reporting a December 5, 2026 cutoff for newly deleted items while grandfathering items already sitting in Trash prior to that date73. Even stricter, items deleted from the Google Photos Locked Folder bypass Trash completely with a 0-day retention window74.
+  
+
+Google Drive Files, Orphaned Items, Videos, and Synced Computers
+Because @Google Workspace cannot read photos, videos, or non-office binaries inside Drive1, run your Drive audit directly at drive.google.com on a desktop browser. Click Storage on the left sidebar (or open drive.google.com/drive/quota) and sort by Storage used descending to immediately surface your largest videos, raw images, Meet recordings, and ZIP archives79. Community support guides note that typing an asterisk (*) into the search bar lists accessible items in a flat view83, while Google's official Drive search operators isolate hidden categories precisely:
+
+
+Google Drive Search Query
+	Exactly What It Uncovers
+	Why Standard Browsing Misses It
+	type:video / type:image
+	Every video file or photo stored inside Drive9.
+	Blocked from Gemini's @Google Workspace app and unlinked from Google Photos since July 20191.
+	is:unorganized owner:me
+	Orphaned files you own that no longer belong to any folder9.
+	Created inside someone else's folder that they later deleted; Google preserved your file but detached its folder link9.
+	is:trashed
+	Every deleted item still recoverable inside Drive Trash9.
+	Excluded from normal searches; counts toward storage quota until permanently emptied or auto-purged at 30 days65.
+	pendingowner:me
+	Files awaiting your acceptance of an ownership transfer9.
+	Does not appear in My Drive until you accept ownership86.
+	app:"Google Apps Script"
+	Custom scripts, Meet recordings (app:"Google Meet"), or third-party app files9.
+	Frequently scattered across deep subfolders without obvious titles.
+	type:pdf / type:forms / type:script
+	Specific non-standard, published, or executable document formats9.
+	Separates standalone binaries, forms, and scripts from routine Docs and Sheets.
+	After running those operators, inspect four additional Drive containers that live outside your standard My Drive folders:
+1. The Computers Tab & Android backups Folder: Located in Drive's left sidebar, Computers holds local PC, Mac, or USB directories mirrored via Google Drive for desktop, stored separately from My Drive31. As a Google Drive Community FAQ guide notes, if you turned on Android document backup on a phone, also inspect the Android backups folder inside My Drive, which stores device-named subfolders containing .doc, .pdf, .xls, .ppt, and .zip copies11.
+2. Shared with me and Shared drives: Open Shared with me to find files and folders shared with you, link-shared files you previously opened, and any Gemini chats, canvases, or generated media shared with you63. On Workspace accounts, open Shared drives and click Hidden shared drives at the top right—Google automatically hides Shared Drives shared directly with a group containing more than 1,000 people89.
+3. Activity Panel & File Versions: Select My Drive, click the Info (i) icon at the top right, and open Activity to trace recent uploads, moves, renames, shares, and deletions30. For overwritten binary files (such as PDFs or Word documents), right-click the file > File information > Manage versions to view, pin, or download earlier copies90.
+4. Local Desktop Cache & Post-Trash Recovery: If you use Google Drive for desktop on Windows and suspect a sync failure, community troubleshooting guides note that local cache or recovered items can occasionally sit in C:\Users\<username>\AppData\Local\Google\DriveFS\ (including any lost_and_found subfolder)91. If files were permanently emptied from Drive Trash less than 25 days ago, Workspace administrators can restore them via the Admin Console, and Google Drive Community product experts note that personal account owners can submit a single best-effort recovery request to Google Drive Support (avoid submitting the form multiple times, which can block recovery; restoration is not guaranteed)93.
+Google Photos Six-Point Inspection (Including Hidden and Unprocessed Media)
+Google Photos divides media across privacy vaults, clutter filters, and processing queues that hide files from the primary photo grid. Audit all six locations inside photos.google.com and the mobile Google Photos app:
+1. Main Library, Recently Added, and Photo Stacks: Open Recently Added on photos.google.com to catch photos or videos sorted under the wrong year due to incorrect camera clocks—note that Google Photos also sorts photos taken before 4:00 AM into the previous day59. If Stack similar photos is turned on, burst shots collapse under one cover image, and if Show content from other apps is turned off (or clutter-hiding is active), backed-up screenshots and messaging-app photos are hidden from the main Photos grid98.
+2. Archive (photos.google.com/u/0/archive): Open Collections > Archive on mobile or the Archive URL on the web59. Archived media stays searchable and remains inside albums, but disappears from your main photo timeline and is silently excluded from Partner Sharing74.
+3. Locked Folder (photos.google.com/lockedfolder): Open Collections > Locked on mobile or the Locked Folder URL on a computer10. Locked Folder items never appear in search results, albums, memories, Partner Sharing, Google smart displays, or third-party apps10. Critically, Locked Folder cloud backup must be turned on separately (Photos settings > Backup > Backup options > Locked Folder): unbacked-up Locked Folder media exists only on that physical phone, never appears on the web or in Takeout, does not transfer during USB-to-USB or cloud device transfers, and is permanently lost if you clear Photos app data, uninstall the app, or factory reset the phone10. Warning: selecting "Undo backup for this device" strips cloud copies—including backed-up Locked Folder items—from Google's servers immediately while keeping local device copies only104.
+4. Unsupported Videos (photos.google.com/unsupportedvideos): Videos Google Photos could not process (because of incompatible codecs, corruption, or duration under 1 second) do not appear in your playable gallery, yet any uploaded after February 24, 2020 still count against your storage quota13. Visit photos.google.com/unsupportedvideos in a browser to download the original raw files (community guides note VLC Media Player or Windows HEIF Image Extensions can open newer HEVC/HEIC mobile codecs locally) or delete them13.
+5. Trash / Bin (photos.google.com/trash): Open Collections > Trash right away56. Under Google's late-2026 retention update, deleted backed-up items and unbacked-up Android items alike are permanently purged after 30 days73. If you permanently emptied backed-up media from Trash within the last few days, Google's best-effort Photo Recovery Process (documented in Google Photos Help community guidance) may restore recoverable items back to Trash or your Locked Folder, though recovery is not guaranteed108.
+6. Device-Only Folders (Android Mobile App): On an Android phone or tablet, open Collections > On this device to inspect Camera, Downloads, WhatsApp, Instagram, and SD card folders59. Any folder toggled off under Photos settings > Backup > Default Backup > Device folders remains solely on the phone and never enters your cloud library59.
+Gmail Attachments, YouTube Channels, and Chrome Sync Data
+Standard Gmail searches silently omit Spam and Trash110. Prefix every audit search in Gmail with in:anywhere so no archived, muted, trashed, or spam-filtered file escapes notice111. Run in:anywhere has:attachment larger:10M to locate heavy videos, photos, and PDFs consuming quota80, and run in:anywhere filename:mp4 OR filename:mov OR filename:jpg OR filename:pdf (alongside Gmail's Has attachment chips for Google Docs, Sheets, and PDFs, plus has:youtube) to pull media buried in email threads110. For a historical audit trail of past Drive shares and account-access grants, search in:anywhere from:drive-shares-dm-noreply@google.com OR from:drive-shares-noreply@google.com and in:anywhere from:no-reply@accounts.google.com—but exercise caution, as security advisories document scammers actively abusing those legitimate Google notification pipelines to send malicious links, so verify headers and never click unexpected attachments114.
+For cloud-hosted videos outside Drive and Photos, open YouTube Studio and review Public, Unlisted, and Private uploads—keeping in mind that Google automatically switched legacy Unlisted videos uploaded prior to January 1, 2017 to Private starting July 23, 2021 unless the creator opted out72. Click your profile picture to check for any separate Brand Account channels that hold distinct video libraries3. Finally, audit your cloud-synced browser data at passwords.google.com (saved passwords, unless hidden behind a custom Chrome sync passphrase) and inside Chrome under Settings > You and Google > Sync and Google services, which syncs up to 100,000 bookmarks, open tabs from other devices, browsing history, payment methods, addresses, web apps, and extensions (local Downloads are never synced)12.
+Mobile Backups, WhatsApp Backups, and Hidden App Data
+Google no longer provides a built-in "Backups" tab inside Google Drive11. To audit active Android device backups (which store apps and app data, call history, contacts, device settings, SMS/MMS, Google Messages RCS chats, and Phone call settings/blocked numbers) alongside Android WhatsApp backups, visit Google One Storage Management (one.google.com/storage/management) and Google Account Dashboard (myaccount.google.com/dashboard)11.
+Three technical boundaries apply to mobile backups. First, device backups are partially end-to-end encrypted with your screen lock PIN, pattern, or password; previews display only which categories are backed up and their byte size, not individual messages or files (restoring app data, settings, and messages requires initial setup or a factory reset onto an equal or newer Android version)119. Second, never click "Delete all data" on the Google Dashboard unless you intend to wipe every Android device backup and your WhatsApp backup at once—use one.google.com/storage/management to delete individual WhatsApp backups, and adjust WhatsApp's in-app backup settings first (such as turning off Include videos) or WhatsApp will recreate the backup on its next cycle11. Third, Android device backups are automatically erased after 57 days of device inactivity, and un-updated WhatsApp backups may be automatically deleted after 5 months80.
+Separately, third-party apps granted the drive.appdata OAuth scope store private backups and configuration data inside an invisible appDataFolder5. Files in appDataFolder count toward your Google Drive storage quota but cannot be browsed in Drive, shared, moved, or exported through Google Takeout5. To see which apps store hidden data, open drive.google.com on a computer, click Settings (gear) > Settings > Manage apps, and check the hidden data size shown below each app's description68. You can only restore hidden app data from within the original third-party app itself, or erase it permanently via Options > Delete hidden app data8.
+Auditing Family Link, Google Family Groups, and Parental Visibility
+Users routinely confuse Google Family Groups (used to share Google One storage, Play Family Library, and a family calendar) with Google Family Link (parental supervision for child and teen accounts), and often assume joining a family group lets the family manager browse private Drive files or Photos. Clarifying both the privacy boundaries and the strict wall between consumer family services and Google Workspace prevents unnecessary panic and accidental account loss.
+First, Google Family Groups and Google Family Link are strictly consumer services and are incompatible with Google Workspace work or school accounts24. You cannot join a family group with a work or school account, Google Workspace Individual cloud storage cannot be shared across a family group, and Google Workspace for Education accounts cannot be supervised by Family Link (even when a school account is added alongside a child's Family Link profile on a Chromebook, the school domain administrator—not the parent—owns and controls that school account)24.
+  
+
+To inspect every Family Group and Family Link tie connected to your account, follow these four steps:
+1. Inspect Your Family Group Roster & Shared Benefits: Visit g.co/YourFamily (families.google.com) or open myaccount.google.com > People & sharing > Family group129. A family group holds at most 6 accounts (1 Family Manager and up to 5 members, including pending invitations), and switching to a different family group is limited to once every 12 months if you hold paid subscriptions like Google One, Play Pass, or YouTube Premium131. Check Storage & premium benefits and open Google One > Storage > Family storage to see every member sharing a 100 GB+ Google One pool (family sharing is unavailable on the 30 GB Google One Lite plan)24. Each member fills their personal 15 GB quota before drawing from shared storage; family members can see your name, photo, email address, and shared gigabytes consumed, never your private Drive files, emails, or photos unless you share them directly24. Note that shared AI plans also pool usage limits for certain products (such as Google Flow and Google Antigravity) across the entire family group24.
+2. Audit Automatically Shared Family Assets: Every Google Family Group automatically generates a shared "Family" calendar in Google Calendar where any member can edit, delete, or manage sharing (community Calendar guidance notes that Google automatically re-adds the family group if you try to remove them from this pre-built calendar)134. Also check Google Keep for notes showing the Family group collaborator icon (editable or deletable by any member)136, check Google Play > Profile > Settings > Family > Family Library settings for shared paid apps, games, movies, TV shows, and books (free apps and in-app purchases cannot be shared)137, and review YouTube Family Center if a teen channel is linked to a parent (which exposes channel details, upload counts across public/private/unlisted videos, live streams, comment counts, and subscriptions)139.
+3. Verify Family Link Supervision & Privacy Boundaries: Parents can inspect supervision rules in the Family Link app or familylink.google.com > select child > Controls > Account settings > Privacy settings > Account data settings (covering Activity Controls, location tracking, app permissions, Gemini access, and third-party app consent)15. Visibility differs sharply by age and setup method: when supervision is added to an existing teen/over-13 account, Google explicitly blocks parents from using Family Link to check the child's screen, view past searches, check Chrome or YouTube watch history, read emails or messages, listen to calls, change the child's profile photo, or reset the password15. For under-13 child accounts, parents can edit name/gender/photo, sign in, or reset the password—though resetting a child's password immediately signs them out of all devices and automatically disables 2-Step Verification until manually re-enabled15.
+4. Stop Supervision Safely—Without Losing an Account: Once a supervised user is over 13 (or the local age of digital consent), supervision can be ended via the parent's Family Link app (Controls > Account Settings > About supervision > Stop supervision) or via families.google.com/graduation, though Google's official policy requires parental approval for users under 18 to stop supervision140. Critical warning: Never attempt to remove a child under 13 from a family group—doing so disables and may permanently delete their Google Account and all cloud data140. If an adult account was hijacked and forced into Family Link by an attacker who altered the birthdate to under 13, community recovery guidance recommends running accounts.google.com/signin/recovery from a familiar device and home Wi-Fi first, signing out unfamiliar devices, correcting the Date of Birth under Personal info, and removing supervision via families.google.com130.
+Finding and Revoking Every Possible Sharing Connection
+Even without a Family Group, individual Drive files, photo libraries, mailboxes, calendars, live GPS feeds, smart home cameras, and signed-in devices can silently expose cloud data. Because Google does not offer a single unified "everything I am sharing" dashboard, audit all eight sharing vectors systematically:
+
+
+Sharing Surface
+	Exact Audit Location / Query
+	What Others Can See or Do
+	Critical Trap or Caveat
+	Google Drive Outbound Shares
+	drive.google.com queries: owner:me sharedwith:public, owner:me sharedwith:external, from:me, to:<email>62
+	View, comment, edit, or re-share depending on role; "Anyone with the link" requires no Google login145.
+	Third-party Drive security guides note from: and to: miss files shared before February 2021; parent folder permissions override child files; Chat space shares auto-grant access to future joiners62.
+	Google Photos Partner Sharing
+	photos.google.com > Settings (gear) > Sharing > Partner sharing (or photos.google.com/partner-sharing)100
+	Automatic continuous sharing of backed-up photos (all, or filtered by start date or face groups; one partner at a time)147.
+	Removing a partner does NOT delete copies they already saved (manually or via auto-save)—even if you later edit, delete, or move originals to Locked Folder10.
+	Google Photos Shared Albums & Links
+	photos.google.com (Sharing in left menu) or mobile Collections > Albums > open album > More > Sharing149
+	View, download, comment, or add photos (when Collaborate is turned on)149.
+	Removing a collaborator while Link sharing stays ON lets them rejoin via the original URL; you must toggle Link sharing OFF148.
+	Gmail Delegation & Forwarding
+	Gmail on a computer > Settings (gear) > See all settings > Accounts and Import, Forwarding and POP/IMAP, and Filters151
+	Delegates read, send, and delete mail (up to 10 on personal Gmail, 1,000 on Workspace); forwarding copies incoming mail151.
+	Cannot be viewed or removed in the mobile Gmail app; delegates keep access even if your password expires; individual Filters can forward mail even when global forwarding is OFF151.
+	Google Calendar Sharing
+	Google Calendar on a computer > hover each calendar under My calendars > More > Settings and sharing154
+	Five access tiers from See only free/busy to Make changes and manage sharing, plus public web indexing154.
+	Broader permissions override narrower ones—a public calendar overrides an individual's free/busy restriction155.
+	Google Contacts Delegation
+	Workspace desktop only: Google Contacts > Settings > Delegate access156
+	Up to 25 same-domain delegates can view, create, edit, and delete your contacts156.
+	Delegates can see private profile fields (gender, birthday, email addresses, phone numbers) regardless of profile visibility settings156.
+	Real-Time Location Sharing
+	myaccount.google.com/locationsharing (or People & sharing > Location Sharing) + mobile Maps > Profile > Location sharing19
+	Live GPS position, name, profile photo, and battery status across Maps, Messages, Find Hub, Family Link, and Personal Safety19.
+	Works even when Timeline is OFF; settings are device- and account-specific, so audit every signed-in phone and tablet19.
+	Google Home & Nest Members
+	Google Home app > Settings > Home members AND Nest app > Settings > Family & Guests160
+	Full control over cameras, thermostats, Wi-Fi networks, locks, and Home/Nest subscriptions160.
+	Home and legacy Nest access rosters are separate; anyone with Full Access in the Nest app can invite or remove others (except the Owner)160.
+	Complete four targeted follow-up checks to close the most common blind spots:
+1. Catch Pre-2021 Drive Shares & Lock Down Shared Folders: Because third-party security guides report that from: and to: miss pre-February 2021 Drive shares62, manually right-click your most sensitive older folders > File information > Details > Manage access (or Share) to inspect every named collaborator and link setting144. Third-party security guides also recommend pairing owner:me sharedwith:public with visibility:anyonewithlink to distinguish link-shared files from fully public web-discoverable items163. To restrict a sensitive folder inside a wider shared hierarchy, right-click the folder > Share > Settings (gear) and turn on Limit access; inside that same settings gear, uncheck Allow editors to change permissions and share and disable viewer/commenter download, copy, and print permissions where needed145.
+2. Inspect Live Gmail Sessions & Access Logs: Scroll to the bottom-right corner of Gmail on a computer and click Details under Last account activity164. This window displays concurrent sessions (with a Sign out all other web sessions button), POP/IMAP servers, authorized third-party apps, and the last 10 IP addresses that accessed your mailbox164. Community troubleshooting confirms that Authorized Application (*.apps.googleusercontent.com) entries matching your own ISP or cellular carrier IP are routinely triggered by official Google mobile apps or Apple Mail, whereas unfamiliar IPs or unexpected POP/IMAP clients warrant an immediate password reset166.
+3. Audit Signed-In Devices & Security Checkup: Visit google.com/devices (or myaccount.google.com > Security & sign-in > Your devices > Manage all devices) and run Security Checkup at myaccount.google.com/security-checkup169. Because a single phone or computer can hold multiple active browser or app sessions, inspect every session listed under each device name and click Sign out on every unrecognized or retired session169.
+4. Verify Keep Collaborators, Blocklists, and Recovery Info: Open Google Keep to inspect individual notes shared with external collaborators outside your family group172, review blocked accounts at myaccount.google.com/blocklist173, and verify in myaccount.google.com > Personal info and Security that your Recovery phone and Recovery email belong exclusively to you174.
+Auditing All Six Extension, Add-on, App, and Automation Registries
+Extensions, OAuth apps, AI agents, and background scripts are scattered across six separate Google registries. Removing an extension in Chrome or disconnecting an app in your Google Account does not automatically purge Drive-connected apps, Workspace Marketplace add-ons, Apps Script triggers, or legacy App Passwords. Audit every registry in sequence:
+
+
+Registry #
+	Audit Location (URL / Path)
+	What Connects Here
+	Removal & Cleanup Action
+	1. Google Account Linked Apps & App Passwords
+	myaccount.google.com/linkedapps (also /connections or /permissions) and Security > Signing in to Google > App passwords168
+	OAuth third-party apps across all 4 link types (including Agent access) plus legacy 16-digit App Passwords14.
+	Select app > Delete all (or remove individual link types); revoke unused App Passwords14.
+	2. Google Drive Connected Apps
+	Desktop drive.google.com > Settings (gear) > Manage apps68
+	Apps integrated into Drive's New and Open with menus, plus hidden appDataFolder storage68.
+	Click Options > Disconnect from Drive and Delete hidden app data68.
+	3. Google Workspace Marketplace Add-ons
+	workspace.google.com/marketplace/myapps and Docs/Sheets/Slides Extensions > Add-ons > Manage add-ons18
+	Editor add-ons for Docs, Sheets, Slides, Forms, Gmail, and Calendar (including admin-installed and delisted add-ons)18.
+	Click Options (⋮) > Uninstall; scroll to the bottom of myapps to remove delisted add-ons18.
+	4. Google Apps Script & AppSheet
+	script.google.com (My Projects and My Triggers)17
+	Custom code and automated time- or event-driven triggers running silently across Docs, Sheets, Forms, or Gmail17.
+	Open My Triggers > More (⋮) > Delete trigger; review and remove unknown projects17.
+	5. Gemini Connected Apps & Actions
+	gemini.google.com/extensions and Gemini Settings > Scheduled actions / Memory summary21
+	Workspace, Google Photos and device galleries, Spotify/Pandora/iHeartRadio, partner apps (OpenTable, Canva, Instacart), Personal Intelligence, and scheduled AI actions2.
+	Toggle off unwanted apps; delete active Scheduled actions; prompt "What do you know about me?" to review Memory185.
+	6. Chrome Extensions & Policies
+	chrome://extensions, chrome://management, and chrome://policy16
+	Synced browser extensions, setting-hijacking extensions, and organization-enforced browser policies12.
+	Click Details to inspect site access (On all sites vs. When you select the extension) or click Remove16.
+	Examine Registry 1 (myaccount.google.com/linkedapps) closely, because a single third-party app can hold up to four distinct connection types simultaneously14:
+1. Sign in with Google: Allows logging in to external apps without creating a new password. Removing it halts future automatic sign-ins but does not delete data stored on the developer's servers14.
+2. Linked accounts: Grants Google access to an external service account (such as music streaming or smart home devices). Deleting this link turns off those integrated features across all signed-in devices14.
+3. Access to your Google Account: Grants an external app OAuth permission to read, edit, upload, create, or delete data in products like Drive, Gmail, or Calendar. Use the Access to > Google product filter to isolate apps touching your cloud files; revoking access stops future syncing, though you may need to contact the developer to delete data they already copied14.
+4. Agent access: A dedicated filter showing linked apps authorized for Gemini or Google AI agents to act on your behalf14. Selecting Stop using [app name] under an agent stops automated agent interactions without disconnecting your underlying Google Account link to that app14.
+Watch for three overlooked extension traps. First, if 2-Step Verification is enabled on a personal account (without Advanced Protection or security-key-only restrictions), inspect App passwords—legacy 16-digit passcodes bypass the Linked Apps list and grant direct account access until revoked individually or automatically wiped by a Google Account password change176. Second, when a Workspace add-on is delisted from the Marketplace, the standard in-document uninstall option can fail; scroll to the bottom of workspace.google.com/marketplace/myapps and remove it under "Add-ons not available in the Google Workspace Marketplace"181. Third, open chrome://management, chrome://policy, and Chrome Settings (checking for any banner reading "An extension, [extension name], is controlling this setting")—seeing "Managed by your organization" on a personal computer signals either a signed-in work/school profile or software enforcing hidden browser policies189.
+Special Procedures for Work and School Google Workspace Accounts
+Organizational governance in Google Workspace (Business, Enterprise, Nonprofit, or Education) alters both what end users can export and what administrators can inspect.
+What End Users on Workspace Accounts Must Know: Your Workspace administrator can disable Google Takeout globally or for specific services (Admin console > Apps > Additional Google Services > Google Takeout)3, block Gemini from connecting to Workspace apps1, restrict external Drive sharing and Location Sharing145, and force-install Workspace Marketplace apps or Chrome extensions that end users cannot uninstall176. In addition, work and school account holders cannot delete Gemini Apps chats or generate public chat links26, and Workspace Admin Community guidance notes that administrators can retain Gemini activity data for up to 36 months depending on retention policy, with chat content remaining logged for admin review even when end-user history display is turned off197. For Google Workspace for Education (Education Fundamentals, Standard, and Plus), Google expanded Google Takeout Transfer (takeout.google.com/transfer) on May 1, 2026 so graduating students and eligible staff—once enabled at the Organizational Unit level by their school admin—can copy owned Google Photos (photos, videos, and albums) directly alongside Gmail and Google Drive into a personal Google Account, provided the personal account has sufficient storage quota (users marked under 18 may still face restrictions on certain services)198.
+What Google Workspace Administrators Can Audit and Export: Super Admins and delegated Audit & Investigation admins in admin.google.com can inspect and export domain-wide data well beyond individual user settings:
+1. Run Domain-Wide Sharing, OAuth, and Activity Audits: Go to Menu > Reporting > Audit and investigation (or Security > Security center > Investigation tool on supported editions)202. Query Drive log events (filter Visibility = Shared externally to uncover external exposure across My Drive and Shared Drives), OAuth log events, Access Evaluation log events, Takeout log events, Gmail log events, Gemini App log events, and Chrome Sync log events202. Most Workspace audit logs retain 6 months of history (Chrome extension usage reports retain 12 months, and Email log search retains 30 days), with near real-time logging for Drive and Gmail and up to a few hours of lag for OAuth and Token events205.
+2. Restrict Third-Party OAuth & Marketplace Integrations: Review and lock down app access domain-wide under Security > Access and data control > API controls > Manage Third-Party App Access (setting OAuth Client IDs to Trusted, Limited, or Blocked) and Apps > Google Workspace Marketplace apps > Apps list (limiting users to allowlisted apps only)28.
+3. Export Everything Across the Organization (Including Shared Drives): Because user Takeout excludes Shared Drives, Super Admins seeking a complete domain archive should run the Data Export tool (Menu > Data > Data import & export > Data Export > Set up new export > Export all user data to a Google-provided or customer-owned Cloud Storage bucket), which typically completes in 72 hours and can take up to 14 days (revoking Super Admin rights mid-run cancels the export)67. For eDiscovery or recovering deleted items past the 25-day Admin Console restore window, use Google Vault (on eligible editions, with indefinite Vault log retention) to search and export retained Gmail, Drive, and Chat records even after users delete them205.
+Fast-Track Execution Checklist
+To audit your entire Google cloud footprint in a single pass without missing hidden vaults or expiring recovery clocks, run these five steps in order:
+1. Check Trash & Expiring Vaults First: Inspect Drive Trash (30 days), Gmail Trash & Spam (30 days), and Photos Trash (30 days under late-2026 rules), plus photos.google.com/lockedfolder and photos.google.com/unsupportedvideos13.
+2. Build Your Master Owned-Data Inventory: Review myaccount.google.com/dashboard and myactivity.google.com (including Other Google activity), then queue separate 50 GB .zip exports on takeout.google.com for Google Photos (year folders only), Drive, Gmail, remaining services, any AI Agent data, and any YouTube Brand Accounts3.
+3. Sweep Drive Media, Synced Folders & Hidden Backups: Run type:video, type:image, is:unorganized owner:me, and pendingowner:me in Drive; check Drive's Computers, Shared with me, and Hidden shared drives; inspect mobile/WhatsApp backups at one.google.com/storage/management and hidden appDataFolder storage under Drive Settings > Manage apps9.
+4. Audit Family & All Eight Sharing Channels: Check g.co/YourFamily, Drive outbound queries (owner:me sharedwith:public, from:me, sharedwith:external, plus manual checks on pre-2021 folders), Photos Partner Sharing and Shared Albums (disabling Link sharing), desktop Gmail Accounts and Import / Forwarding / Filters / Details, Calendar settings, myaccount.google.com/locationsharing, and Google Home / Nest members129.
+5. Purge All Six Extension/App Registries & Rogue Sessions: Audit myaccount.google.com/linkedapps (all four link types including Agent access), App passwords, Drive Manage apps, workspace.google.com/marketplace/myapps, script.google.com (My Triggers), gemini.google.com/extensions, chrome://extensions (chrome://management), and active sessions at google.com/devices14.
+Works cited
+1. Connect the Google Workspace app to Gemini Apps - Google Help, https://support.google.com/gemini/answer/15229592?hl=en
+2. Search for your photos, videos & more with Gemini Apps - Android, https://support.google.com/gemini/answer/15734842?hl=en&co=GENIE.Platform%3DAndroid
+3. How to download your Google data - Google Account Help, https://support.google.com/accounts/answer/3024190?hl=en
+4. Find, control & delete the info in your Google Account, https://support.google.com/accounts/answer/7660719?hl=en
+5. Store application-specific data | Google Drive, https://developers.google.com/workspace/drive/api/guides/appdata
+6. Download Shared Drive - Google Help, https://support.google.com/drive/thread/302786233/download-shared-drive?hl=en
+7. Using Google Takeout to export your data - University of Delaware, https://services.udel.edu/TDClient/32/Portal/KB/Article/1055/Using-Google-Takeout-to-export-your-data
+8. Is there a way to export hidden Drive files stored by old third-party, https://support.google.com/drive/thread/359500931/is-there-a-way-to-export-hidden-drive-files-stored-by-old-third-party-apps?hl=en
+9. Search for files in Google Drive - Android phone & tablet, https://support.google.com/drive/answer/2375114?hl=en&co=GENIE.Platform%3DAndroid
+10. Hide sensitive photos & videos in a Locked Folder - Google Help, https://support.google.com/photos/answer/10694388?hl=en&co=GENIE.Platform%3DAndroid
+11. Where did the Backups option in Google Drive go? Read this FAQ post, https://support.google.com/drive/community-guide/477936265/where-did-the-backups-option-in-google-drive-go-read-this-faq-post?hl=en
+12. Get your bookmarks, passwords, and more on all your devices, https://support.google.com/chrome/answer/165139?hl=en&co=GENIE.Platform%3DDesktop
+13. Download or delete unsupported videos - Android phone & tablet, https://support.google.com/photos/answer/9116257?hl=en&co=GENIE.Platform%3DAndroid
+14. Manage links between your Google Account & apps from other, https://support.google.com/accounts/answer/13533235?hl=en
+15. Manage your child's Google Account with Family Link, https://support.google.com/families/answer/7103262?hl=en
+16. Install and manage extensions - Chrome Web Store Help, https://support.google.com/chrome_webstore/answer/2664769?hl=en
+17. Installable Triggers | Apps Script - Google for Developers, https://developers.google.com/apps-script/guides/triggers/installable
+18. https://support.google.com/docs/answer/2942256?hl=en&co=GENIE.Platform%3DDesktop
+19. Manage your Location Sharing settings - Computer - Google Help, https://support.google.com/accounts/answer/9363497?hl=en&co=GENIE.Platform%3DDesktop
+20. Stuck at connecting photos - Gemini Apps Community - Google Help, https://support.google.com/gemini/thread/416394098/stuck-at-connecting-photos?hl=en
+21. Photos Toggle Disappeared in Gemini - Gemini Apps Community, https://support.google.com/gemini/thread/431613765/photos-toggle-disappeared-in-gemini?hl=en
+22. Can't use Google Photos with Gemini because it's broken, https://support.google.com/gemini/thread/426503937/can-t-use-google-photos-with-gemini-because-it-s-broken?hl=en
+23. ‎Gemini Apps' release updates & improvements, https://gemini.google/release-notes/
+24. Start or stop sharing with your family - Android phone & tablet, https://support.google.com/googleone/answer/9004015?hl=en&co=GENIE.Platform%3DAndroid
+25. share my google storage with another - Google Drive Community, https://support.google.com/drive/thread/347511588/share-my-google-storage-with-another?hl=en
+26. Use Gemini Apps with a work or school Google Account, https://support.google.com/gemini/answer/14620100?hl=en&co=DASHER._Family%3DBusiness-Enterprise
+27. Set up parental controls for your child - Google For Families Help, https://support.google.com/families/answer/16398726?hl=en
+28. Google AI Educator Series Admin Guide, https://support.google.com/googleforeducation/answer/18559203?hl=en
+29. Google Drive Missing Files I Did Not Delete, https://support.google.com/drive/thread/373011244/google-drive-missing-files-i-did-not-delete?hl=en
+30. Find lost files in Google Drive - Computer, https://support.google.com/drive/answer/15701190?hl=en&co=GENIE.Platform%3DDesktop
+31. Looking to mirrior a single folder between computers using drive, https://support.google.com/drive/thread/263259839/looking-to-mirrior-a-single-folder-between-computers-using-drive?hl=en
+32. if you sync your google photos does it automatically go into Google, https://support.google.com/photos/thread/83715629/if-you-sync-your-google-photos-does-it-automatically-go-into-google-drive?hl=en
+33. New 'Upload from Drive' option missing - Google Photos Community, https://support.google.com/photos/thread/9641106/new-upload-from-drive-option-missing?hl=en
+34. Manage your Timeline data - Google Account Help, https://support.google.com/accounts/answer/14200149?hl=en
+35. What data does Google have on me? How to see all of it - Secria, https://secria.me/blog/what-data-does-google-have-on-me/
+36. Chrome profiles disappeared after Windows wipe - Google Help, https://support.google.com/chrome/thread/424503472/chrome-profiles-disappeared-after-windows-wipe?hl=en
+37. Deleted browsing history = no passwords - Google Help, https://support.google.com/chrome/thread/433169622/deleted-browsing-history-no-passwords?hl=en
+38. How Would I get the Total Number of Photos saved in Google Photos, https://support.google.com/drive/thread/8711288/how-would-i-get-the-total-number-of-photos-saved-in-google-photos?hl=en
+39. How can I verify that I have uploaded all my photos ... - Google Help, https://support.google.com/photos/thread/1546391?hl=en&msgid=1549637
+40. Manage & delete your history in Gemini Apps - Android phone & tablet, https://support.google.com/gemini/answer/13278892?hl=en&co=GENIE.Platform%3DAndroid
+41. Find & control your Web & App Activity - Google Search Help, https://support.google.com/websearch/answer/54068?hl=en
+42. Access & control activity in your account - Android phone & tablet, https://support.google.com/accounts/answer/7028918?hl=en-JM&co=GENIE.Platform%3DAndroid
+43. Deleting the "Previously installed apps" section on the Play Store app, https://support.google.com/googleplay/thread/5431723?hl=en&msgid=13303391
+44. How do I modify or remove a routine without a voice command?, https://support.google.com/googlehome/thread/546708/how-do-i-modify-or-remove-a-routine-without-a-voice-command?hl=en
+45. Google assistant will not recognize me, https://support.google.com/assistant/thread/133300607/google-assistant-will-not-recognize-me?hl=en-GB
+46. Maps timeline lost data - Google Help, https://support.google.com/maps/thread/361206889/maps-timeline-lost-data?hl=en
+47. Share a copy of your data with a third party - Google Account Help, https://support.google.com/accounts/answer/14452558?hl=en
+48. Migrating Data out of Google Workspace using Google Takeout, https://case.edu/utech/help/knowledge-base/google-workspace-education/migrating-data-out-google-workspace-using-google-takeout
+49. Using Google Takeout - Fairleigh Dickinson University | IT, https://it.fdu.edu/using-google-takeout/
+50. Google Photos to Immich: keep dates, albums and locations, https://www.dreamhost.com/guides/immich/google-photos-to-immich/
+51. How to download your Google data - Google Photos Help, https://support.google.com/photos/answer/3024190?hl=en-GB
+52. Google takeout. - Google Photos Community, https://support.google.com/photos/thread/439905633/google-takeout?hl=en
+53. Help with Google Takeout - Google Photos Community, https://support.google.com/photos/thread/318586023/help-with-google-takeout?hl=en
+54. When I tried to download photos from Takeout it's showing 100gb, https://support.google.com/photos/thread/275426426/when-i-tried-to-download-photos-from-takeout-it-s-showing-100gb-data-while-original-was-19gb?hl=en
+55. How to Move Google Photos to Proton Drive and Keep Your Dates, https://sophiesbureau.com/digital-ops/move-google-photos-to-proton-drive
+56. Pics and Videos exported from m y Google photos hasnt exported, https://support.google.com/photos/thread/476525704/pics-and-videos-exported-from-m-y-google-photos-hasnt-exported-everything-and-am-missing-alot-now?hl=en
+57. Discrepancy in Google Takeout Files Downloaded : r/googlephotos, https://www.reddit.com/r/googlephotos/comments/1xy0yqn/discrepancy_in_google_takeout_files_downloaded/
+58. Export Google Photos: the four ways, and what each one loses, https://backstamp.photos/guides/export-google-photos/
+59. Find lost photos & videos - Android phone & tablet - Google Help, https://support.google.com/photos/answer/6306652?hl=en&co=GENIE.Platform%3DAndroid
+60. Google Takeout is for data export, not data recovery, https://support.google.com/photos/community-guide/395026376/google-takeout-is-for-data-export-not-data-recovery?hl=en
+61. how to download all files from shared folder with more than 2gb data, https://support.google.com/drive/thread/13150334/how-to-download-all-files-from-shared-folder-with-more-than-2gb-data-without-any-miss?hl=en
+62. How to find shared files in google drive? - Strac.io, https://www.strac.io/blog/how-to-find-shared-files-in-google-drive
+63. Find files shared with you in Drive - Android phone & tablet, https://support.google.com/drive/answer/2375057?hl=en&co=GENIE.Platform%3DAndroid
+64. I need to backup my shared drive in Google Drive. Google takeout, https://support.google.com/a/thread/34597407/i-need-to-backup-my-shared-drive-in-google-drive-google-takeout-won-t-allow-it-though-please-help?hl=en
+65. What are shared drives? - Google Workspace Learning Center, https://support.google.com/a/users/answer/7212025?hl=en
+66. Google Takeout for Workspace heavily limited, https://support.google.com/a/thread/284914909/google-takeout-for-workspace-heavily-limited?hl=en
+67. Export data of my people in Google chat., https://support.google.com/chat/thread/284723742?hl=en&msgid=284878911
+68. How can i access my hidden appdata? - Google Drive Community, https://support.google.com/drive/thread/240427694/how-can-i-access-my-hidden-appdata?hl=en
+69. Missing photos from Locked Folder after factory reset - Google Help, https://support.google.com/photos/thread/478312942/missing-photos-from-locked-folder-after-factory-reset?hl=en
+70. What happens to your private folder when using google takeout link, https://www.reddit.com/r/googlephotos/comments/18mue8l/what_happens_to_your_private_folder_when_using/
+71. Copy your photos & videos to a service outside of Google, https://support.google.com/photos/answer/9666875?hl=en
+72. Older unlisted content - YouTube Help, https://support.google.com/youtube/answer/9230970?hl=en
+73. Restore recently deleted photos & videos - Android phone & tablet, https://support.google.com/photos/answer/9343482?hl=en&co=GENIE.Platform%3DAndroid
+74. Delete photos & videos - Android phone & tablet - Google Help, https://support.google.com/photos/answer/6128858?hl=en&co=GENIE.Platform%3DAndroid
+75. Google Photos trash bin now deletes media after 30 days, https://9to5google.com/2026/09/08/google-photos-trash-bin-now-deletes-media-after-30-days-down-from-60-days/
+76. Google Photos to Reduce Deleted Photos Recovery Period From 60, https://gadgetsnow.indiatimes.com/tech-news/google-photos-to-reduce-deleted-photos-recovery-period-from-60-days-to-30-days-what-users-should-know/articleshow/135570844.cms
+77. Google Photos trash: now 30 days (was 60) - Tbreak.com, https://tbreak.com/google-photos-trash-30-days/
+78. Want to recover the deleted photos from hidden folder - Google Help, https://support.google.com/photos/thread/479391565/want-to-recover-the-deleted-photos-from-hidden-folder?hl=en
+79. How your existing storage works with Google One, https://support.google.com/googleone/answer/9004014?hl=en
+80. Manage your storage in Drive, Gmail & Photos - Google Help, https://support.google.com/drive/answer/6374270?hl=en
+81. https://support.google.com/drive/answer/2375114?hl=en&co=GENIE.Platform%3DDesktop
+82. Google Drive to Google Photos - current relationshiop, https://support.google.com/drive/thread/35433316/google-drive-to-google-photos-current-relationshiop?hl=en
+83. Missing files - Google Drive Community, https://support.google.com/drive/thread/321924846/missing-files?hl=en
+84. How to Check What You're Sharing on Google Drive - métrage, https://metrage.online/2024/09/04/how-to-check-what-youre-sharing-on-google-drive/
+85. Hidden Files? - Google Drive Community, https://support.google.com/drive/thread/333399956/hidden-files?hl=en
+86. Make someone else the owner of your file - Google Drive Help, https://support.google.com/drive/answer/2494892?hl=en&co=GENIE.Platform%3DDesktop
+87. Backup features both My Drive and Computers - Google Help, https://support.google.com/drive/thread/14959393/backup-features-both-my-drive-and-computers?hl=en
+88. Use Google Drive for desktop, https://support.google.com/drive/answer/10838124?hl=en
+89. Best practices and tips for shared drives - Google Help, https://support.google.com/a/users/answer/13015138?hl=en
+90. Check activity & file versions - Computer - Google Drive Help, https://support.google.com/drive/answer/2409045?hl=en&co=GENIE.Platform%3DDesktop
+91. GDrive Lost and Found - Google Drive Community, https://support.google.com/drive/thread/266789076/gdrive-lost-and-found?hl=en
+92. Word files saved in Google Drive Desktop show as 0 KB and cannot, https://support.google.com/drive/thread/383758693/word-files-saved-in-google-drive-desktop-show-as-0-kb-and-cannot-be-opened?hl=en
+93. missing files - Google Drive Community, https://support.google.com/drive/thread/53390457/missing-files?hl=en
+94. Recover user data deleted over 30 days ago - Google Help, https://support.google.com/drive/thread/448180709/recover-user-data-deleted-over-30-days-ago?hl=en
+95. Is it possible to restore a document that was deleted from the Trash a, https://support.google.com/drive/thread/290843101/is-it-possible-to-restore-a-document-that-was-deleted-from-the-trash-a-few-days-ago?hl=en
+96. I need to restore a file that was deleted over 30 days ago, https://support.google.com/drive/thread/196992833/i-need-to-restore-a-file-that-was-deleted-over-30-days-ago?hl=en
+97. Find lost photos & videos - Computer - Google Help, https://support.google.com/photos/answer/6306652?hl=en&co=GENIE.Platform%3DDesktop
+98. I want to back my permanently deleted photos and videos after 60, https://support.google.com/photos/thread/351756986/i-want-to-back-my-permanently-deleted-photos-and-videos-after-60-days-in-trash-from-google?hl=en
+99. Organize your Photos view - Android phone & tablet - Google Help, https://support.google.com/photos/answer/14169846?hl=en&co=GENIE.Platform%3DAndroid
+100. Transferring google photos to a different google acc, https://support.google.com/photos/thread/460146906/transferring-google-photos-to-a-different-google-acc?hl=en
+101. Google Photos Partner Sharing: The Complete Guide - Metadata Fixer, https://metadatafixer.com/learn/google-photos-partner-sharing-guide
+102. I've added photos to an album successfully. Now I'd like them to be, https://support.google.com/photos/thread/1830434/i-ve-added-photos-to-an-album-successfully-now-i-d-like-them-to-be-removed-from-the-photos-tab-but-deleting-it-there-deletes-it-from-all-albums-is-it-possible-to-delete-from-the-photos-tab-but-keep-that-photo-in-an-album?hl=en
+103. 10 Hacks Every Google Photos User Should Know | Lifehacker, https://lifehacker.com/tech/10-hacks-every-google-photos-user-should-know
+104. Missing my unodo phots and videods ang lockfolter videods back up, https://support.google.com/photos/thread/476807388/missing-my-unodo-phots-and-videods-ang-lockfolter-videods-back-up?hl=en
+105. https://support.google.com/photos/answer/6128858?hl=en-IN&co=GENIE.Platform%3DAndroid
+106. Download or delete unsupported videos - Google Photos Help, https://support.google.com/photos/answer/9116257?hl=en&co=GENIE.Platform%3DDesktop
+107. Backed up my photos & videos, but unable to open some of these., https://support.google.com/photos/thread/476425230/backed-up-my-photos-videos-but-unable-to-open-some-of-these?hl=en
+108. Restore last 60 days deleted potosh from trash - Google Help, https://support.google.com/photos/thread/478363531/restore-last-60-days-deleted-potosh-from-trash?hl=en
+109. Permanently Deleted Google Photos After Emptying Trash? Try, https://recoverit.wondershare.com/faq/recover-google-photos-after-emptying-trash.html
+110. Search in Gmail - Computer - Google Help, https://support.google.com/mail/answer/6593?hl=en&co=GENIE.Platform%3DDesktop
+111. Refine searches in Gmail - Android phone & tablet - Google Help, https://support.google.com/mail/answer/7190?hl=en&co=GENIE.Platform%3DAndroid
+112. Gmail Search Operators: The Complete 2026 List - Leave Me Alone, https://leavemealone.com/blog/gmail-search-operators/
+113. My 5 Favorite Search Operators To use on Gmail - Medium, https://medium.com/@bengu.atamer/my-5-favorite-search-operators-to-use-on-gmail-ae0dda77da9e
+114. Google Drive: Legitimate Notifications/Malicious Files | OIT, https://it.brown.edu/phish-bowl-alerts/google-drive-legitimate-notificationsmalicious-files
+115. Protect Your Google Accounts: 5 Ways Cybercriminals Exploit, https://abnormal.ai/blog/google-account-security-cybercriminal-exploits
+116. How can I find this email below please? From sharing a folder on My, https://support.google.com/drive/thread/302889956/how-can-i-find-this-email-below-please-from-sharing-a-folder-on-my-drive-browser?hl=en
+117. Urgent warning to billions of Gmail users over dangerous 'no-reply, https://www.unilad.com/technology/news/gmail-users-warning-no-reply-phishing-attack-email-214204-20250521
+118. Sync your account settings - Chromebook Help, https://support.google.com/chromebook/answer/2914794?hl=en
+119. Back up or restore data on your Android device - Google Help, https://support.google.com/android/answer/2819582?hl=en
+120. Back up your device - Android phone & tablet - Google One Help, https://support.google.com/googleone/answer/9149304?hl=en&co=GENIE.Platform%3DAndroid
+121. How do I restore a backup - Google One Community, https://support.google.com/googleone/thread/392825414/how-do-i-restore-a-backup?hl=en
+122. How do I access data backed up with Google One?, https://support.google.com/googleone/thread/353252920/how-do-i-access-data-backed-up-with-google-one?hl=en
+123. Sweet Drink Daily - Google Drive: Sign-in, https://sites.google.com/view/sweet-drink-daily/%E9%A6%96%E9%A1%B5?authuser=1
+124. Acess To Hidden App Data Request - Google Drive Community, https://support.google.com/drive/thread/406445599/acess-to-hidden-app-data-request?hl=en
+125. Can't Join Family Group from my Google Workspace account, https://support.google.com/a/thread/221999832/can-t-join-family-group-from-my-google-workspace-account?hl=en
+126. storage limit as family member of a Google One account holder, https://support.google.com/drive/thread/250353736/storage-limit-as-family-member-of-a-google-one-account-holder?hl=en
+127. Add secondary school account so my child can do school work on, https://support.google.com/chromebook/thread/1057188?hl=en&msgid=15454188
+128. Conflict adding child's G Suite school account to Family Link, https://support.google.com/edu/classroom/thread/34682201?hl=en&msgid=37200592
+129. Share Google One with family, https://support.google.com/googleone/community-guide/312948228/share-google-one-with-family?hl=en
+130. My account is hijacked by someone ang family linked it to thier account, https://support.google.com/mail/thread/480671033?hl=en
+131. Join or leave a family on Google - Google One Help, https://support.google.com/googleone/answer/6317858?hl=en
+132. Manage your family on Google - Android phone & tablet, https://support.google.com/googleplay/answer/6286986?hl=en&co=GENIE.Platform%3DAndroid
+133. What can the family manager see? - Google Account Community, https://support.google.com/accounts/thread/226297613/what-can-the-family-manager-see?hl=en
+134. Use a family calendar on Google - Computer, https://support.google.com/families/answer/7157782?hl=en&co=GENIE.Platform%3DDesktop
+135. Google Calendar continues to invite my Google Family when I don't, https://support.google.com/calendar/thread/408526893/google-calendar-continues-to-invite-my-google-family-when-i-don-t-want-them-on-there?hl=en
+136. Share a Keep note with your family group - Android phone & tablet, https://support.google.com/families/answer/7313121?hl=en&co=GENIE.Platform%3DAndroid
+137. Use Google Play Family Library, https://support.google.com/googleplay/answer/7007852?hl=en
+138. Trouble adding eligible books to family library - Google Help, https://support.google.com/googleplay/thread/428467514/trouble-adding-eligible-books-to-family-library?hl=en
+139. Supervised teen account - YouTube Help, https://support.google.com/youtube/answer/15253498?hl=en
+140. Add & manage supervision on a current Google Account, https://support.google.com/families/answer/9055704?hl=en
+141. Privacy guide for children and teenagers – Google Family Link, https://families.google/intl/en-GB_ALL/familylink/privacy/child-disclosure/
+142. How Google Accounts work when children turn 13 (or the applicable, https://support.google.com/families/answer/7106787?hl=en
+143. Stop supervising an acc over 13 - Google Account Community, https://support.google.com/accounts/thread/438197948/stop-supervising-an-acc-over-13?hl=en
+144. How to Find All Externally Shared Files in Google Drive - Overdrive, https://www.overdrive.tools/blog/find-externally-shared-files-google-drive
+145. Share and manage access to files and folders in Google Drive, https://support.google.com/drive/answer/7166529?hl=en&co=GENIE.Platform%3DDesktop
+146. How to Stop Partner Sharing in Google Photos - Tech Junkie, https://www.techjunkie.com/how-to-stop-partner-sharing-in-google-photos/
+147. Set up partner sharing - Computer - Google Photos Help, https://support.google.com/photos/answer/7378858?hl=en&co=GENIE.Platform%3DDesktop
+148. Google Photos Partner Sharing: Privacy & Storage Rules - Speedefy, https://www.speedefy.com/article/google-photos-partner-sharing/
+149. Stop sharing an album & manage settings - Google Photos Help, https://support.google.com/photos/answer/6280921?hl=en&co=GENIE.Platform%3DAndroid
+150. How to Stop Sharing Google Photos with Someone | 2025 Guide, https://www.multcloud.com/tutorials/how-to-stop-sharing-google-photos-with-someone-0121.html
+151. Delegate & collaborate on email - Android phone & tablet - Gmail Help, https://support.google.com/mail/answer/138350?hl=en&co=GENIE.Platform%3DAndroid
+152. Automatically forward Gmail messages to another account, https://support.google.com/mail/answer/10957?hl=en
+153. How can I find out if someone can read my text and emails?, https://support.google.com/messages/thread/478815399/how-can-i-find-out-if-someone-can-read-my-text-and-emails?hl=en
+154. Share your calendar - Computer - Google Help, https://support.google.com/calendar/answer/37082?hl=en&co=GENIE.Platform%3DDesktop
+155. Choose what others can do with your calendar - Google Help, https://support.google.com/calendar/answer/15716974?hl=en&co=GENIE.Platform%3DDesktop
+156. Give another user access to your contacts - Google Help, https://support.google.com/contacts/answer/2590392?hl=en
+157. Share your real-time location with others in Google Maps, https://support.google.com/maps/answer/15437054?hl=en&co=GENIE.Platform%3DAndroid
+158. Get Location Sharing notifications - Android phone & tablet, https://support.google.com/maps/answer/11966807?hl=en&co=GENIE.Platform%3DAndroid
+159. Manage your Location Sharing settings - Android phone & tablet, https://support.google.com/accounts/answer/9363497?hl=en&co=GENIE.Platform%3DAndroid
+160. Learn about Family Accounts and how to share access to your Nest, https://support.google.com/googlehome/answer/9304271?hl=en&co=GENIE.Platform%3DAndroid
+161. remove someone from google home - Google Assistant Community, https://support.google.com/assistant/thread/5490197/remove-someone-from-google-home?hl=en
+162. March 19, 2026 - Google Home and Nest Help, https://support.google.com/googlehome/answer/17080927?hl=en
+163. How to Find Public Files in Your Google Drive | Overdrive Blog, https://www.overdrive.tools/blog/security/find-public-files-google-drive
+164. Last account activity - Gmail Help - Google Help, https://support.google.com/mail/answer/45938?hl=en
+165. Gmail message: Currently being used by 1 other location, https://support.google.com/accounts/thread/87225120/gmail-message-currently-being-used-by-1-other-location?hl=en
+166. Gmail session says authorized application - Google Help, https://support.google.com/accounts/thread/6742428/gmail-session-says-authorized-application?hl=en
+167. I don't understand some of the things on my activity information and I, https://support.google.com/mail/thread/92616869/i-don-t-understand-some-of-the-things-on-my-activity-information-and-i-want-to-know-if-it-s-ok?hl=en
+168. Someone may have accessed my account from another location, https://support.google.com/accounts/thread/327553960/someone-may-have-accessed-my-account-from-another-location?hl=en
+169. See devices with account access - Google Help, https://support.google.com/accounts/answer/3067630?hl=en
+170. This phone is hacked I want to erase everything - Google Help, https://support.google.com/chrome/thread/480569129/this-phone-is-hacked-i-want-to-erase-everything
+171. Sign out of or remove your account from Gmail - Google Help, https://support.google.com/mail/answer/8154?hl=en&co=GENIE.Platform%3DAndroid
+172. how do you delegate a task in Gmail? - Google Help, https://support.google.com/a/thread/2452254/how-do-you-delegate-a-task-in-gmail?hl=en
+173. I cannot unblock a user on Youtube chat - Google Help, https://support.google.com/youtube/thread/357924209/i-cannot-unblock-a-user-on-youtube-chat?hl=en
+174. Add a delegate - Google Account Community, https://support.google.com/accounts/thread/86063256/add-a-delegate?hl=en
+175. Make your account more secure - Google Help, https://support.google.com/accounts/answer/46526?hl=en
+176. How to revoke third-party app access from Google Account - OneCal, https://www.onecal.io/blog/how-to-revoke-third-party-app-access-from-google-account
+177. Google Account connections - Sign in - Google Accounts, https://myaccount.google.com/connections
+178. Sign in with app passwords - Google Account Help, https://support.google.com/accounts/answer/185833?hl=en
+179. Gmail 2 Factor Authentication How to Manage It - It Is a Nightmare, https://support.google.com/mail/thread/183264908/gmail-2-factor-authentication-how-to-manage-it-it-is-a-nightmare?hl=en
+180. https://support.google.com/drive/answer/2500820?hl=en&co=GENIE.Platform%3DDesktop
+181. Removing add-on - Google Docs Editors Community, https://support.google.com/docs/thread/201952009/removing-add-on?hl=en
+182. https://support.google.com/a/users/answer/9310144?hl=en
+183. Unable to remove an add-on - Google Docs Editors Community, https://support.google.com/docs/thread/219156759/unable-to-remove-an-add-on
+184. https://developers.google.com/workspace/add-ons/samples/travel-concierge.md.txt
+185. Gemini Apps Privacy Hub - Google Help, https://support.google.com/gemini/answer/13594961?hl=en
+186. Delete/edit Gemini actions - Google Pixel Watch Community, https://support.google.com/googlepixelwatch/thread/363599858/delete-edit-gemini-actions?hl=en-AU
+187. Play & search for music from media streaming apps with the Gemini, https://support.google.com/gemini/answer/15300097?hl=en&co=GENIE.Platform%3DAndroid
+188. Overwhelmed by Gemini data collection. Can I use it without giving, https://support.google.com/gemini/thread/440410885/overwhelmed-by-gemini-data-collection-can-i-use-it-without-giving-up-privacy?hl=en
+189. Check if your Chrome browser is managed - Computer - Google Help, https://support.google.com/chrome/answer/9281740?hl=en&co=GENIE.Platform%3DDesktop
+190. ghost windows and mouse lags/audio drags - Google Help, https://support.google.com/chrome/thread/457238451/ghost-windows-and-mouse-lags-audio-drags?hl=en
+191. Manage extensions that change your settings - Chrome Web Store, https://support.google.com/chrome_webstore/answer/6029416?hl=en
+192. Share some access to your Google Account data with apps from, https://support.google.com/accounts/answer/14012355?hl=en
+193. How to allow users to download data (Google Workspace), https://support.google.com/a/thread/164040179/how-to-allow-users-to-download-data-google-workspace?hl=en
+194. Share your real-time location with others in Google Maps - Computer, https://support.google.com/maps/answer/15437054?hl=en&co=GENIE.Platform%3DDesktop
+195. Need to download Bulk Manager App - Google Help, https://support.google.com/a/thread/354749704/need-to-download-bulk-manager-app?hl=en
+196. Delete your Gemini chats in just a few clicks! - Google Help, https://support.google.com/gemini/community-guide/309962068/delete-your-gemini-chats-in-just-a-few-clicks?hl=en
+197. Can an organization admin view details of an individual's Gemini, https://support.google.com/a/thread/370774913/can-an-organization-admin-view-details-of-an-individual-s-gemini-chat?hl=en
+198. Transfer Google photos from one account to another, https://support.google.com/googleone/thread/312066131/transfer-google-photos-from-one-account-to-another?hl=en
+199. Google Takeout Transfer now supports Google Photos for Education, https://workspaceupdates.googleblog.com/2026/05/google-takeout-transfer-now-supports.html
+200. Google Takeout Transfer now supports Google Photos for, https://chromeunboxed.com/google-takeout-transfer-now-supports-google-photos-for-graduating-students/
+201. Article - Google Takeout Transfer: Co... - University of Maine System, https://tdx.maine.edu/TDClient/2624/Portal/KB/Article/174245/Google-Takeout-Transfer-Copy-Your-UMS-Google-Photos-to-a-Personal-Account
+202. Drive log events | Reports & monitoring - Google Workspace Help, https://knowledge.workspace.google.com/admin/reports/drive-log-events
+203. Data sources for the security investigation tool, https://knowledge.workspace.google.com/admin/security/data-sources-for-the-security-investigation-tool
+204. Access Evaluation log events | Reports & monitoring, https://knowledge.workspace.google.com/admin/reports/access-evaluation-log-events
+205. Data retention and lag times | Reports & monitoring, https://knowledge.workspace.google.com/admin/reports/data-retention-and-lag-times
+206. Unable to send email using OAuth 2.0 Client - Gmail Community, https://support.google.com/mail/thread/470503158/unable-to-send-email-using-oauth-2-0-client?hl=en
+207. Install & allowlist Classroom add-ons - Google Help, https://support.google.com/edu/classroom/answer/12351654?hl=en
+208. Export all your organization's data - Google Workspace Help, https://knowledge.workspace.google.com/admin/migrate/export-all-your-organizations-data
+209. How does an administrator handle data backup and recovery?, https://support.google.com/a/thread/336809948/how-does-an-administrator-handle-data-backup-and-recovery?hl=en
+210. Delete all the information, activities - Google Account Community, https://support.google.com/accounts/thread/117635115/delete-all-the-information-activities?hl=en

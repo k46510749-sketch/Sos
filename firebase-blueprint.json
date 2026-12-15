@@ -1,0 +1,204 @@
+{
+  "entities": {
+    "ChecklistItem": {
+      "title": "ChecklistItem",
+      "description": "External platform API key, OAuth connector, admin takeover, or carrier revocation task tracked exclusively by the sole owner.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the revocation task",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ecosystem": {
+          "type": "string",
+          "enum": [
+            "OpenAI",
+            "Apple",
+            "Google",
+            "Meta",
+            "Microsoft",
+            "Carrier / Hardware"
+          ],
+          "maxLength": 64
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "identifier": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["Critical", "High", "Medium"],
+          "maxLength": 20
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "in_progress", "revoked"],
+          "maxLength": 20
+        },
+        "actionSteps": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "portalUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "ownerNotes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ecosystem",
+        "title",
+        "identifier",
+        "priority",
+        "status",
+        "actionSteps",
+        "portalUrl",
+        "ownerNotes",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MediaAnalysis": {
+      "title": "MediaAnalysis",
+      "description": "Structured Gemini multimodal forensic analysis report for an uploaded video/photo or archived exhibit screenshot.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "mediaKind": {
+          "type": "string",
+          "enum": ["image", "video"],
+          "maxLength": 20
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "fileSizeBytes": {
+          "type": "number"
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "focusArea": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "sourceOrigin": {
+          "type": "string",
+          "enum": ["uploaded_file", "archived_exhibit"],
+          "maxLength": 40
+        },
+        "archivedAssetPath": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "executiveSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "extractedIdentifiers": {
+          "type": "array",
+          "description": "Identifiers extracted from video frames or screenshots (tail numbers, IPs, emails, IDs)"
+        },
+        "anomaliesDetected": {
+          "type": "array",
+          "description": "Security, telemetry, or visual anomalies identified in the media"
+        },
+        "correlationTags": {
+          "type": "array",
+          "description": "Cross-dossier correlation tags"
+        },
+        "confidenceLevel": {
+          "type": "string",
+          "enum": ["High", "Medium", "Low"],
+          "maxLength": 32
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "fileName",
+        "mediaKind",
+        "mimeType",
+        "fileSizeBytes",
+        "sha256",
+        "focusArea",
+        "sourceOrigin",
+        "archivedAssetPath",
+        "executiveSummary",
+        "extractedIdentifiers",
+        "anomaliesDetected",
+        "correlationTags",
+        "confidenceLevel",
+        "ownerUid",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/checklistItems/{itemId}": {
+      "schema": {
+        "$ref": "#/entities/ChecklistItem"
+      },
+      "description": "Sole-owner external API key, admin takeover, and carrier revocation ledger items."
+    },
+    "/mediaAnalyses/{analysisId}": {
+      "schema": {
+        "$ref": "#/entities/MediaAnalysis"
+      },
+      "description": "Sole-owner structured Gemini forensic findings from uploaded videos, photos, and archived screenshots."
+    }
+  }
+}

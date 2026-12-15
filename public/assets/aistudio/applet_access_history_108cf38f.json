@@ -1,0 +1,37 @@
+{
+  "applets": [{
+    "lastAccessTime": "2026-12-14T20:20:20.475528Z",
+    "firstAccessTime": "2026-12-14T18:46:23.461680Z",
+    "source": {
+      "sourceType": "SPANNER",
+      "spanner": {
+        "id": "f15a1870-fe3e-4d32-9361-ec6ff8080f06"
+      }
+    },
+    "name": "Remix Federal Cyber-Forensic Master Dossier",
+    "description": "Consolidated investigative dossier documenting cross-platform account compromises, carrier SIM fraud, developer control-plane abuse, IoT surveillance exposure, location telemetry, and multi-bank/iTunes financial fraud.",
+    "runtimeType": 1
+  }, {
+    "lastAccessTime": "2026-12-14T18:39:03.053141Z",
+    "firstAccessTime": "2026-12-14T02:05:16.722493Z",
+    "source": {
+      "sourceType": "SPANNER",
+      "spanner": {
+        "id": "c06c660a-7b23-4a77-a4ff-d43a7df6ab71"
+      }
+    },
+    "name": "Federal Cyber-Forensic Master Dossier",
+    "description": "Consolidated investigative dossier documenting cross-platform account compromises, carrier SIM fraud, developer control-plane abuse, IoT surveillance exposure, location telemetry, and multi-bank/iTunes financial fraud."
+  }, {
+    "lastAccessTime": "2026-12-14T06:27:47.006563Z",
+    "firstAccessTime": "2026-12-14T05:41:59.768876Z",
+    "source": {
+      "sourceType": "SPANNER",
+      "spanner": {
+        "id": "a7c59ef0-cf02-4f35-babf-deb587ec15aa"
+      }
+    },
+    "name": "Untitled",
+    "runtimeType": 1
+  }]
+}

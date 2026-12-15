@@ -1,0 +1,171 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isSoleOwner() {
+      return isSignedIn()
+        && request.auth.token.email == 'k46510749@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isValidChecklistItem(data) {
+      return data.keys().hasAll([
+          'id',
+          'ecosystem',
+          'title',
+          'identifier',
+          'priority',
+          'status',
+          'actionSteps',
+          'portalUrl',
+          'ownerNotes',
+          'ownerUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'ecosystem',
+          'title',
+          'identifier',
+          'priority',
+          'status',
+          'actionSteps',
+          'portalUrl',
+          'ownerNotes',
+          'ownerUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.ecosystem is string
+        && data.ecosystem in ['OpenAI', 'Apple', 'Google', 'Meta', 'Microsoft', 'Carrier / Hardware']
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.identifier is string && data.identifier.size() >= 1 && data.identifier.size() <= 240
+        && data.priority is string && data.priority in ['Critical', 'High', 'Medium']
+        && data.status is string && data.status in ['pending', 'in_progress', 'revoked']
+        && data.actionSteps is string && data.actionSteps.size() >= 1 && data.actionSteps.size() <= 2000
+        && data.portalUrl is string && data.portalUrl.size() <= 300
+        && data.ownerNotes is string && data.ownerNotes.size() <= 2000
+        && data.ownerUid is string && data.ownerUid == request.auth.uid && data.ownerUid.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMediaAnalysis(data) {
+      return data.keys().hasAll([
+          'id',
+          'fileName',
+          'mediaKind',
+          'mimeType',
+          'fileSizeBytes',
+          'sha256',
+          'focusArea',
+          'sourceOrigin',
+          'archivedAssetPath',
+          'executiveSummary',
+          'extractedIdentifiers',
+          'anomaliesDetected',
+          'correlationTags',
+          'confidenceLevel',
+          'ownerUid',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'fileName',
+          'mediaKind',
+          'mimeType',
+          'fileSizeBytes',
+          'sha256',
+          'focusArea',
+          'sourceOrigin',
+          'archivedAssetPath',
+          'executiveSummary',
+          'extractedIdentifiers',
+          'anomaliesDetected',
+          'correlationTags',
+          'confidenceLevel',
+          'ownerUid',
+          'createdAt'
+        ])
+        && isValidId(data.id)
+        && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 255
+        && data.mediaKind is string && data.mediaKind in ['image', 'video']
+        && data.mimeType is string && data.mimeType.size() >= 1 && data.mimeType.size() <= 100
+        && data.fileSizeBytes is number && data.fileSizeBytes >= 0 && data.fileSizeBytes <= 104857600
+        && data.sha256 is string && data.sha256.size() == 64 && data.sha256.matches('^[a-f0-9]{64}$')
+        && data.focusArea is string && data.focusArea.size() >= 1 && data.focusArea.size() <= 80
+        && data.sourceOrigin is string && data.sourceOrigin in ['uploaded_file', 'archived_exhibit']
+        && data.archivedAssetPath is string && data.archivedAssetPath.size() <= 300
+        && data.executiveSummary is string && data.executiveSummary.size() >= 1 && data.executiveSummary.size() <= 4000
+        && data.extractedIdentifiers is list && data.extractedIdentifiers.size() <= 30
+        && (data.extractedIdentifiers.size() == 0 || (data.extractedIdentifiers[0] is string && data.extractedIdentifiers[0].size() <= 300))
+        && data.anomaliesDetected is list && data.anomaliesDetected.size() <= 30
+        && (data.anomaliesDetected.size() == 0 || (data.anomaliesDetected[0] is string && data.anomaliesDetected[0].size() <= 400))
+        && data.correlationTags is list && data.correlationTags.size() <= 15
+        && (data.correlationTags.size() == 0 || (data.correlationTags[0] is string && data.correlationTags[0].size() <= 80))
+        && data.confidenceLevel is string && data.confidenceLevel in ['High', 'Medium', 'Low']
+        && data.ownerUid is string && data.ownerUid == request.auth.uid && data.ownerUid.size() <= 128
+        && data.createdAt is timestamp;
+    }
+
+    match /checklistItems/{itemId} {
+      allow get: if isSoleOwner() && isValidId(itemId) && existing().ownerUid == request.auth.uid;
+      allow list: if isSoleOwner() && existing().ownerUid == request.auth.uid;
+      allow create: if isSoleOwner()
+        && isValidId(itemId)
+        && isValidChecklistItem(incoming())
+        && incoming().id == itemId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSoleOwner()
+        && isValidId(itemId)
+        && isValidChecklistItem(incoming())
+        && existing().ownerUid == request.auth.uid
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'ownerNotes', 'updatedAt']);
+      allow delete: if isSoleOwner() && isValidId(itemId) && existing().ownerUid == request.auth.uid;
+    }
+
+    match /mediaAnalyses/{analysisId} {
+      allow get: if isSoleOwner() && isValidId(analysisId) && existing().ownerUid == request.auth.uid;
+      allow list: if isSoleOwner() && existing().ownerUid == request.auth.uid;
+      allow create: if isSoleOwner()
+        && isValidId(analysisId)
+        && isValidMediaAnalysis(incoming())
+        && incoming().id == analysisId
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isSoleOwner() && isValidId(analysisId) && existing().ownerUid == request.auth.uid;
+    }
+
+    match /test/{docId} {
+      allow get: if isSoleOwner() && isValidId(docId);
+      allow list, create, update, delete: if false;
+    }
+  }
+}

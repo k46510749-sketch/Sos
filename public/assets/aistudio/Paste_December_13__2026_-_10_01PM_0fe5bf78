@@ -1,0 +1,1126 @@
+{"duration_ms":"321722","share_with_app_devs":0,"roots_installed":0,"bug_type":"145","os_version":"iPhone OS 27.0.1 (24A446)","slice_uuid":"DF28312C-183A-3496-BF94-3992E6C018BD","is_first_party":1,"incident_id":"C3657AF6-C47D-47F8-9BFE-6C6279CB75A2","timestamp":"2026-12-03 12:09:54.00 -0500","app_name":"mobileassetd","name":"mobileassetd"}
+Date/Time:        2026-12-03 12:03:12.645 -0500
+End time:         2026-12-03 12:08:34.367 -0500
+OS Version:       iPhone OS 27.0.1 (Build 24A446)
+Architecture:     arm64e
+Report Version:   73
+Incident Identifier: C3657AF6-C47D-47F8-9BFE-6C6279CB75A2
+
+Data Source:      Microstackshots
+Shared Cache:     BCA7FC78-5F5F-3312-A895-A5AA52ABBE99 slid base address 0x19dc6c000
+
+Command:          mobileassetd
+Path:             /usr/libexec/mobileassetd
+Resource Coalition: 183
+On Behalf Of:     93 samples UNKNOWN [343, 607, 645] (91 samples originated by nsurlsessiond [178], 2 samples originated by UNKNOWN [607]), 1 sample assetsubscriptiond [235] (1 sample originated by kbd [589]), 1 sample deleted [206] (1 sample originated by deleted [206])
+Architecture:     arm64
+PID:              123
+
+Event:            disk writes
+Action taken:     none
+Writes:           1073.75 MB of file backed memory dirtied over 322 seconds (3337.50 KB per second average), exceeding limit of 12.43 KB per second over 86400 seconds
+Writes limit:     1073.74 MB
+Limit duration:   86400s
+Writes caused:    1073.75 MB
+Writes duration:  322s
+Duration:         321.72s
+Duration Sampled: 314.01s (event starts 7.63s before samples)
+Steps:            563 (10.49 MB/step)
+
+Hardware model:   iPhone18,5
+Active cpus:      6
+Memory size:      7.53 GB
+HW page size:     16384
+VM page size:     16384
+
+Models:           UNKNOWN
+
+OS Cryptex File Extents: 1
+
+Heaviest stack for the target process:
+  95  ??? (libsystem_pthread.dylib + 2320) [0x19e1a6910]
+  95  ??? (libsystem_pthread.dylib + 4664) [0x19e1a7238]
+  95  ??? (libdispatch.dylib + 87728) [0x1cc7726b0]
+  95  ??? (libdispatch.dylib + 89228) [0x1cc772c8c]
+  95  ??? (libdispatch.dylib + 46192) [0x1cc768470]
+  95  ??? (libdispatch.dylib + 43132) [0x1cc76787c]
+  95  ??? (libdispatch.dylib + 114612) [0x1cc778fb4]
+  95  ??? (libdispatch.dylib + 7372) [0x1cc75eccc]
+  87  ??? (MobileAssetDaemon + 1322088) [0x25abb8c68]
+  87  ??? (MobileAssetDaemon + 1349544) [0x25abbf7a8]
+  87  ??? (MobileAssetDaemon + 1347536) [0x25abbefd0]
+  87  ??? (MobileAssetDaemon + 1346868) [0x25abbed34]
+  87  ??? (MobileAssetDaemon + 2505260) [0x25acd9a2c]
+  87  ??? (MobileAssetDaemon + 2500376) [0x25acd8718]
+  87  ??? (libAppleArchive.dylib + 349156) [0x2dcb9c3e4]
+  87  ??? (MobileAssetDaemon + 2506848) [0x25acda060]
+  87  ??? (libsystem_kernel.dylib + 28000) [0x255b6ad60]
+
+
+Powerstats for:   mobileassetd [123]
+UUID:             DF28312C-183A-3496-BF94-3992E6C018BD
+Path:             /usr/libexec/mobileassetd
+Resource Coalition: 95 samples 183
+On Behalf Of:     93 samples UNKNOWN [343, 607, 645] (91 samples originated by nsurlsessiond [178], 2 samples originated by UNKNOWN [607]), 1 sample assetsubscriptiond [235] (1 sample originated by kbd [589]), 1 sample deleted [206] (1 sample originated by deleted [206])
+Architecture:     arm64
+Sudden Term:      Tracked (allows idle exit)
+Footprint:        6160 KB -> 19.75 MB (+13.73 MB)
+Pageins:          181 pages
+Start time:       2026-12-03 12:05:13.573 -0500
+End time:         2026-12-03 12:08:32.694 -0500
+Num samples:      95 (17%)
+Energy:           2240.81 uWh
+Num threads:      13
+Primary state:    92 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS User Initiated, Requested Thread QoS User Initiated, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 95 samples Active
+Power Source:     95 samples on Battery, 0 samples on AC
+  95  ??? (libsystem_pthread.dylib + 2320) [0x19e1a6910]
+    95  ??? (libsystem_pthread.dylib + 4664) [0x19e1a7238]
+      95  ??? (libdispatch.dylib + 87728) [0x1cc7726b0]
+        95  ??? (libdispatch.dylib + 89228) [0x1cc772c8c]
+          95  ??? (libdispatch.dylib + 46192) [0x1cc768470]
+            95  ??? (libdispatch.dylib + 43132) [0x1cc76787c]
+              95  ??? (libdispatch.dylib + 114612) [0x1cc778fb4]
+                95  ??? (libdispatch.dylib + 7372) [0x1cc75eccc]
+                  87  ??? (MobileAssetDaemon + 1322088) [0x25abb8c68]
+                    87  ??? (MobileAssetDaemon + 1349544) [0x25abbf7a8]
+                      87  ??? (MobileAssetDaemon + 1347536) [0x25abbefd0]
+                        87  ??? (MobileAssetDaemon + 1346868) [0x25abbed34]
+                          87  ??? (MobileAssetDaemon + 2505260) [0x25acd9a2c]
+                            87  ??? (MobileAssetDaemon + 2500376) [0x25acd8718]
+                              87  ??? (libAppleArchive.dylib + 349156) [0x2dcb9c3e4]
+                                87  ??? (MobileAssetDaemon + 2506848) [0x25acda060]
+                                  87  ??? (libsystem_kernel.dylib + 28000) [0x255b6ad60]
+                                    87  <on behalf of UNKNOWN [343] (originated by nsurlsessiond [178])>
+                  5   ??? (SoftwareUpdateCoreSupport + 41496) [0x1de81e218]
+                    5   ??? (SoftwareUpdateCoreSupport + 45380) [0x1de81f144]
+                      5   ??? (SoftwareUpdateCoreSupport + 46652) [0x1de81f63c]
+                        2   ??? (MobileAssetDaemon + 172036) [0x25aaa0004]
+                          2   ??? (MobileAssetDaemon + 1450780) [0x25abd831c]
+                            2   ??? (MobileAssetDaemon + 311984) [0x25aac22b0]
+                              2   ??? (MobileAssetDaemon + 1491032) [0x25abe2058]
+                                2   ??? (MobileAssetDaemon + 1534964) [0x25abecbf4]
+                                  2   ??? (MobileAssetDaemon + 204568) [0x25aaa7f18]
+                                    2   ??? (MobileAssetDaemon + 206656) [0x25aaa8740]
+                                      2   ??? (MobileAssetDaemon + 464372) [0x25aae75f4]
+                                        2   ??? (SoftwareUpdateCoreSupport + 175736) [0x1de83ee78]
+                                          2   ??? (SoftwareUpdateCoreSupport + 178308) [0x1de83f884]
+                                            2   ??? (Foundation + 550828) [0x19e7d07ac]
+                                              2   ??? (Foundation + 578184) [0x19e7d7288]
+                                                2   ??? (Foundation + 565908) [0x19e7d4294]
+                                                  2   ??? (libsystem_kernel.dylib + 20528) [0x255b69030]
+                                                    1   <on behalf of assetsubscriptiond [235] (originated by kbd [589]), p-core>
+                                                    1   <on behalf of UNKNOWN [645] (originated by UNKNOWN [607]), Effective Thread QoS Default, Requested Thread QoS Default>
+                        1   ??? (MobileAssetDaemon + 2004768) [0x25ac5f720]
+                          1   ??? (MobileAssetDaemon + 2045260) [0x25ac6954c]
+                            1   ??? (MobileAssetDaemon + 2120696) [0x25ac7bbf8]
+                              1   ??? (MobileAssetDaemon + 2108352) [0x25ac78bc0]
+                                1   ??? (MobileAssetDaemon + 2130176) [0x25ac7e100]
+                                  1   ??? (MobileAssetDaemon + 1819900) [0x25ac324fc]
+                                    1   ??? (libdispatch.dylib + 73704) [0x1cc76efe8]
+                                      1   ??? (libdispatch.dylib + 75264) [0x1cc76f600]
+                                        1   ??? (libdispatch.dylib + 114612) [0x1cc778fb4]
+                                          1   ??? (MobileAssetDaemon + 1820384) [0x25ac326e0]
+                                            1   ??? (MobileAssetDaemon + 1825916) [0x25ac33c7c]
+                                              1   ??? (MobileAssetDaemon + 1517412) [0x25abe8764]
+                                                1   ??? (SoftwareUpdateCoreSupport + 176380) [0x1de83f0fc]
+                                                  1   ??? (SoftwareUpdateCoreSupport + 174208) [0x1de83e880]
+                                                    1   ??? (SoftwareUpdateCoreSupport + 178308) [0x1de83f884]
+                                                      1   ??? (Foundation + 550828) [0x19e7d07ac]
+                                                        1   ??? (Foundation + 578184) [0x19e7d7288]
+                                                          1   ??? (Foundation + 565908) [0x19e7d4294]
+                                                            1   ??? (libsystem_kernel.dylib + 20528) [0x255b69030]
+                                                              1   <on behalf of UNKNOWN [343] (originated by nsurlsessiond [178])>
+                        1   ??? (MobileAssetDaemon + 2004448) [0x25ac5f5e0]
+                          1   ??? (MobileAssetDaemon + 2040428) [0x25ac6826c]
+                            1   ??? (MobileAssetDaemon + 2120696) [0x25ac7bbf8]
+                              1   ??? (MobileAssetDaemon + 2108352) [0x25ac78bc0]
+                                1   ??? (MobileAssetDaemon + 2130176) [0x25ac7e100]
+                                  1   ??? (MobileAssetDaemon + 1819900) [0x25ac324fc]
+                                    1   ??? (libdispatch.dylib + 73704) [0x1cc76efe8]
+                                      1   ??? (libdispatch.dylib + 75264) [0x1cc76f600]
+                                        1   ??? (libdispatch.dylib + 114612) [0x1cc778fb4]
+                                          1   ??? (MobileAssetDaemon + 1820384) [0x25ac326e0]
+                                            1   ??? (MobileAssetDaemon + 1825916) [0x25ac33c7c]
+                                              1   ??? (MobileAssetDaemon + 1517356) [0x25abe872c]
+                                                1   ??? (MobileAssetDaemon + 204568) [0x25aaa7f18]
+                                                  1   ??? (MobileAssetDaemon + 206360) [0x25aaa8618]
+                                                    1   ??? (MobileAssetDaemon + 1011112) [0x25ab6cda8]
+                                                      1   ??? (SoftwareUpdateCoreSupport + 172672) [0x1de83e280]
+                                                        1   ??? (SoftwareUpdateCoreSupport + 178308) [0x1de83f884]
+                                                          1   ??? (Foundation + 550828) [0x19e7d07ac]
+                                                            1   ??? (Foundation + 578184) [0x19e7d7288]
+                                                              1   ??? (Foundation + 565908) [0x19e7d4294]
+                                                                1   ??? (libsystem_kernel.dylib + 20528) [0x255b69030]
+                                                                  1   <on behalf of UNKNOWN [343] (originated by nsurlsessiond [178])>
+                        1   ??? (MobileAssetDaemon + 172196) [0x25aaa00a4]
+                          1   ??? (MobileAssetDaemon + 1448876) [0x25abd7bac]
+                            1   ??? (MobileAssetDaemon + 1502832) [0x25abe4e70]
+                              1   ??? (MobileAssetDaemon + 1668640) [0x25ac0d620]
+                                1   ??? (MobileAssetDaemon + 204568) [0x25aaa7f18]
+                                  1   ??? (MobileAssetDaemon + 206360) [0x25aaa8618]
+                                    1   ??? (MobileAssetDaemon + 1011112) [0x25ab6cda8]
+                                      1   ??? (SoftwareUpdateCoreSupport + 172672) [0x1de83e280]
+                                        1   ??? (SoftwareUpdateCoreSupport + 178308) [0x1de83f884]
+                                          1   ??? (Foundation + 550828) [0x19e7d07ac]
+                                            1   ??? (Foundation + 578184) [0x19e7d7288]
+                                              1   ??? (Foundation + 565908) [0x19e7d4294]
+                                                1   ??? (libsystem_kernel.dylib + 20528) [0x255b69030]
+                                                  1   <on behalf of UNKNOWN [607] (originated by UNKNOWN [607]), Effective Thread QoS Default, Requested Thread QoS Default>
+                  1   ??? (MobileAssetDaemon + 303776) [0x25aac02a0]
+                    1   ??? (MobileAssetDaemon + 285940) [0x25aabbcf4]
+                      1   ??? (Foundation + 1458692) [0x19e8ae204]
+                        1   ??? (Foundation + 2245316) [0x19e96e2c4]
+                          1   ??? (Foundation + 187388) [0x19e777bfc]
+                            1   ??? (Foundation + 624932) [0x19e7e2924]
+                              1   ??? (libsystem_kernel.dylib + 20528) [0x255b69030]
+                                1   <on behalf of UNKNOWN [343] (originated by nsurlsessiond [178])>
+                  1   ??? (MobileAssetDaemon + 154920) [0x25aa9bd28]
+                    1   ??? (MobileAssetDaemon + 111896) [0x25aa91518]
+                      1   ??? (MobileAssetDaemon + 491396) [0x25aaedf84]
+                        1   ??? (MobileAssetDaemon + 492848) [0x25aaee530]
+                          1   ??? (MobileAssetDaemon + 493052) [0x25aaee5fc]
+                            1   ??? (libdispatch.dylib + 74032) [0x1cc76f130]
+                              1   ??? (libdispatch.dylib + 114612) [0x1cc778fb4]
+                                1   ??? (MobileAssetDaemon + 155676) [0x25aa9c01c]
+                                  1   ??? (Foundation + 550828) [0x19e7d07ac]
+                                    1   ??? (Foundation + 578184) [0x19e7d7288]
+                                      1   ??? (Foundation + 565908) [0x19e7d4294]
+                                        1   ??? (libsystem_kernel.dylib + 20528) [0x255b69030]
+                                          1   <on behalf of UNKNOWN [343] (originated by nsurlsessiond [178])>
+                  1   ??? (MobileAssetDaemon + 44220) [0x25aa80cbc]
+                    1   ??? (MobileAssetDaemon + 1417936) [0x25abd02d0]
+                      1   ??? (libdispatch.dylib + 73704) [0x1cc76efe8]
+                        1   ??? (libdispatch.dylib + 75264) [0x1cc76f600]
+                          1   ??? (libdispatch.dylib + 114612) [0x1cc778fb4]
+                            1   ??? (MobileAssetDaemon + 1418832) [0x25abd0650]
+                              1   ??? (MobileAssetDaemon + 1669468) [0x25ac0d95c]
+                                1   ??? (MobileAssetDaemon + 204568) [0x25aaa7f18]
+                                  1   ??? (MobileAssetDaemon + 206360) [0x25aaa8618]
+                                    1   ??? (MobileAssetDaemon + 1011112) [0x25ab6cda8]
+                                      1   ??? (SoftwareUpdateCoreSupport + 172672) [0x1de83e280]
+                                        1   ??? (SoftwareUpdateCoreSupport + 178308) [0x1de83f884]
+                                          1   ??? (Foundation + 550828) [0x19e7d07ac]
+                                            1   ??? (Foundation + 578184) [0x19e7d7288]
+                                              1   ??? (Foundation + 565908) [0x19e7d4294]
+                                                1   ??? (libsystem_kernel.dylib + 20528) [0x255b69030]
+                                                  1   <on behalf of deleted [206] (originated by deleted [206]), Requested Thread QoS Background>
+
+  Binary Images:
+           0x10271c000 -                ???  mobileassetd              <DF28312C-183A-3496-BF94-3992E6C018BD>  /usr/libexec/mobileassetd
+           0x19e1a6000 -        0x19e1b2247  libsystem_pthread.dylib   <694C772A-A9F8-3AC0-9417-7C304043A771>  /usr/lib/system/libsystem_pthread.dylib
+           0x19e74a000 -        0x19f880153  Foundation                <C041F1D0-5EF1-30A3-BF96-830976173B56>  /System/Library/Frameworks/Foundation.framework/Foundation
+           0x1cc75d000 -        0x1cc7a3d17  libdispatch.dylib         <8CDF4610-F6A5-39CB-94BF-687FE349A4BE>  /usr/lib/system/libdispatch.dylib
+           0x1de814000 -        0x1de85ac87  SoftwareUpdateCoreSupport <E5C4316D-809B-32B7-A0CE-73C6AB063E23>  /System/Library/PrivateFrameworks/SoftwareUpdateCoreSupport.framework/SoftwareUpdateCoreSupport
+           0x255b64000 -        0x255ba121b  libsystem_kernel.dylib    <5A7DC6BE-551B-3B29-A928-A4079A90D4D2>  /usr/lib/system/libsystem_kernel.dylib
+           0x25aa76000 -        0x25ada1e93  MobileAssetDaemon         <32FB8676-6FF9-3C83-8B94-30A7688AC3FE>  /System/Library/PrivateFrameworks/MobileAssetDaemon.framework/MobileAssetDaemon
+           0x2dcb47000 -        0x2dcbdfc0b  libAppleArchive.dylib     <E943DD2A-E11B-38A4-BB86-A3C260E498C4>  /usr/lib/libAppleArchive.dylib
+
+
+Powerstats for:   STExtractionService
+UUID:             096A3F7A-8DFB-379B-821A-38F8F1DA9F27
+Path:             /System/Library/PrivateFrameworks/StreamingExtractor.framework/XPCServices/STExtractionService.xpc/STExtractionService
+Identifier:       com.apple.STExtractionService
+Version:          1.0 (1)
+Resource Coalition: 197 samples 287
+On Behalf Of:     197 samples nsurlsessiond [178] (197 samples originated by nsurlsessiond [178])
+Architecture:     arm64
+Pageins:          4 pages
+Start time:       2026-12-03 12:07:05.934 -0500
+End time:         2026-12-03 12:08:19.783 -0500
+Num samples:      197 (35%)
+Energy:           2565.17 uWh
+Primary state:    197 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS User Initiated, Requested Thread QoS User Initiated, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 197 samples Active
+Power Source:     197 samples on Battery, 0 samples on AC
+  197  ??? (libsystem_pthread.dylib + 2320) [0x19e1a6910]
+    197  ??? (libsystem_pthread.dylib + 4664) [0x19e1a7238]
+      197  ??? (libdispatch.dylib + 87728) [0x1cc7726b0]
+        197  ??? (libdispatch.dylib + 89228) [0x1cc772c8c]
+          197  ??? (libdispatch.dylib + 46192) [0x1cc768470]
+            197  ??? (libdispatch.dylib + 43132) [0x1cc76787c]
+              197  ??? (libdispatch.dylib + 114612) [0x1cc778fb4]
+                197  ??? (libdispatch.dylib + 7372) [0x1cc75eccc]
+                  197  ??? (STExtractionService + 11728) [0x1026fadd0]
+                    197  ??? (<EEF45031-9879-37CC-B765-29F11739072A> + 9672) [0x1028065c8]
+                      197  ??? (Foundation + 187388) [0x19e777bfc]
+                        197  ??? (<EEF45031-9879-37CC-B765-29F11739072A> + 10400) [0x1028068a0]
+                          197  ??? (libAppleArchive.dylib + 75804) [0x2dcb5981c]
+                            197  ??? (libAppleArchive.dylib + 354112) [0x2dcb9d740]
+                              197  ??? (libAppleArchive.dylib + 67000) [0x2dcb575b8]
+                                197  ??? (libAppleArchive.dylib + 230720) [0x2dcb7f540]
+                                  197  ??? (libAppleArchive.dylib + 67776) [0x2dcb578c0]
+                                    197  ??? (libAppleArchive.dylib + 273452) [0x2dcb89c2c]
+                                      195  ??? (libAppleArchive.dylib + 12140) [0x2dcb49f6c]
+                                        195  ??? (libsystem_kernel.dylib + 28000) [0x255b6ad60]
+                                          195  <on behalf of nsurlsessiond [178] (originated by nsurlsessiond [178])>
+                                      2    ??? (libAppleArchive.dylib + 12436) [0x2dcb4a094]
+                                        2    ??? (libsystem_kernel.dylib + 28000) [0x255b6ad60]
+                                          2    <on behalf of nsurlsessiond [178] (originated by nsurlsessiond [178])>
+
+  Binary Images:
+           0x1026f8000 -                ???  com.apple.STExtractionService 1.0 (1) <096A3F7A-8DFB-379B-821A-38F8F1DA9F27>  /System/Library/PrivateFrameworks/StreamingExtractor.framework/XPCServices/STExtractionService.xpc/STExtractionService
+           0x102804000 -                ???  ???                                   <EEF45031-9879-37CC-B765-29F11739072A>
+           0x19e1a6000 -        0x19e1b2247  libsystem_pthread.dylib               <694C772A-A9F8-3AC0-9417-7C304043A771>  /usr/lib/system/libsystem_pthread.dylib
+           0x19e74a000 -        0x19f880153  Foundation                            <C041F1D0-5EF1-30A3-BF96-830976173B56>  /System/Library/Frameworks/Foundation.framework/Foundation
+           0x1cc75d000 -        0x1cc7a3d17  libdispatch.dylib                     <8CDF4610-F6A5-39CB-94BF-687FE349A4BE>  /usr/lib/system/libdispatch.dylib
+           0x255b64000 -        0x255ba121b  libsystem_kernel.dylib                <5A7DC6BE-551B-3B29-A928-A4079A90D4D2>  /usr/lib/system/libsystem_kernel.dylib
+           0x2dcb47000 -        0x2dcbdfc0b  libAppleArchive.dylib                 <E943DD2A-E11B-38A4-BB86-A3C260E498C4>  /usr/lib/libAppleArchive.dylib
+
+
+Powerstats for:   BackgroundShortcutRunner
+UUID:             1ADEA8CA-9F26-35A9-A87E-72E44C37B897
+Path:             /System/Library/PrivateFrameworks/WorkflowKit.framework/XPCServices/BackgroundShortcutRunner.xpc/BackgroundShortcutRunner
+Identifier:       com.apple.WorkflowKit.BackgroundShortcutRunner
+Version:          10.0 (5037.111)
+Resource Coalition: 57 samples 219
+On Behalf Of:     57 samples UNKNOWN [142] (57 samples originated by UNKNOWN [88, 142])
+Architecture:     arm64
+Pageins:          813 pages
+Start time:       2026-12-03 12:05:27.429 -0500
+End time:         2026-12-03 12:08:26.026 -0500
+Num samples:      57 (10%)
+Energy:           1384.47 uWh
+Primary state:    57 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Default, Requested Thread QoS Default, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 57 samples Active
+Power Source:     57 samples on Battery, 0 samples on AC
+  57  ??? (libswift_Concurrency.dylib + 30860) [0x19f88888c]
+    50  ??? (BackgroundShortcutRunner + 16924) [0x100c6021c]
+      31  ??? (BackgroundShortcutRunner + 383736) [0x100cb9af8]
+        31  ??? (BackgroundShortcutRunner + 16924) [0x100c6021c]
+          31  ??? (BackgroundShortcutRunner + 221672) [0x100c921e8]
+            30  ??? (BackgroundShortcutRunner + 223880) [0x100c92a88]
+              30  ??? (BackgroundShortcutRunner + 286208) [0x100ca1e00]
+                30  ??? (ToolKit + 2793560) [0x1de31a058]
+                  30  ??? (ToolKit + 2783440) [0x1de3178d0]
+                    30  ??? (ToolKit + 733524) [0x1de123154]
+                      30  ??? (GRDBInternal + 306484) [0x1cbd20d34]
+                        30  ??? (GRDBInternal + 306108) [0x1cbd20bbc]
+                          30  ??? (GRDBInternal + 14272) [0x1cbcd97c0]
+                            30  ??? (libswiftDispatch.dylib + 4968) [0x1ad435368]
+                              30  ??? (libswiftDispatch.dylib + 5116) [0x1ad4353fc]
+                                30  ??? (libswiftDispatch.dylib + 5560) [0x1ad4355b8]
+                                  30  ??? (libswiftDispatch.dylib + 5920) [0x1ad435720]
+                                    30  ??? (libswiftDispatch.dylib + 6156) [0x1ad43580c]
+                                      29  ??? (libdispatch.dylib + 73704) [0x1cc76efe8]
+                                        29  ??? (libdispatch.dylib + 75264) [0x1cc76f600]
+                                          29  ??? (libdispatch.dylib + 114612) [0x1cc778fb4]
+                                            29  ??? (libswiftDispatch.dylib + 6700) [0x1ad435a2c]
+                                              29  ??? (libswiftDispatch.dylib + 5956) [0x1ad435744]
+                                                29  ??? (libswiftDispatch.dylib + 6448) [0x1ad435930]
+                                                  29  ??? (libswiftDispatch.dylib + 6592) [0x1ad4359c0]
+                                                    29  ??? (libswiftDispatch.dylib + 6660) [0x1ad435a04]
+                                                      29  ??? (GRDBInternal + 16356) [0x1cbcd9fe4]
+                                                        29  ??? (GRDBInternal + 16152) [0x1cbcd9f18]
+                                                          29  ??? (ToolKit + 733416) [0x1de1230e8]
+                                                            29  ??? (ToolKit + 89804) [0x1de085ecc]
+                                                              29  ??? (ToolKit + 2796228) [0x1de31aac4]
+                                                                29  ??? (ToolKit + 2793988) [0x1de31a204]
+                                                                  29  ??? (BackgroundShortcutRunner + 384324) [0x100cb9d44]
+                                                                    7   ??? (BackgroundShortcutRunner + 325144) [0x100cab618]
+                                                                      7   ??? (ToolKit + 2786692) [0x1de318584]
+                                                                        7   ??? (BackgroundShortcutRunner + 384808) [0x100cb9f28]
+                                                                          7   ??? (BackgroundShortcutRunner + 329696) [0x100cac7e0]
+                                                                            7   ??? (ToolKit + 4899988) [0x1de51c494]
+                                                                              7   ??? (ToolKit + 4945772) [0x1de52776c]
+                                                                                7   ??? (GRDBInternal + 338324) [0x1cbd28994]
+                                                                                  7   ??? (GRDBInternal + 338144) [0x1cbd288e0]
+                                                                                    7   ??? (GRDBInternal + 50664) [0x1cbce25e8]
+                                                                                      7   ??? (libsqlite3.dylib + 190468) [0x1bbf38804]
+                                                                                        7   ??? (libsqlite3.dylib + 209468) [0x1bbf3d23c]
+                                                                                          4   ??? (libsqlite3.dylib + 328664) [0x1bbf5a3d8]
+                                                                                            4   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                              4   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                                4   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                  3   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                                                                                                  1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [142])>
+                                                                                          3   ??? (libsqlite3.dylib + 328748) [0x1bbf5a42c]
+                                                                                            2   ??? (libsqlite3.dylib + 323052) [0x1bbf58dec]
+                                                                                              2   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                                2   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                                  2   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                    2   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                                                                                            1   ??? (libsqlite3.dylib + 317456) [0x1bbf57810]
+                                                                                              1   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                                1   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                                  1   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                    1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                                                                    5   ??? (BackgroundShortcutRunner + 323236) [0x100caaea4]
+                                                                      5   ??? (ToolKit + 2786692) [0x1de318584]
+                                                                        5   ??? (BackgroundShortcutRunner + 384648) [0x100cb9e88]
+                                                                          5   ??? (BackgroundShortcutRunner + 329016) [0x100cac538]
+                                                                            5   ??? (ToolKit + 4899724) [0x1de51c38c]
+                                                                              5   ??? (ToolKit + 4945544) [0x1de527688]
+                                                                                5   ??? (GRDBInternal + 338324) [0x1cbd28994]
+                                                                                  5   ??? (GRDBInternal + 338144) [0x1cbd288e0]
+                                                                                    5   ??? (GRDBInternal + 50664) [0x1cbce25e8]
+                                                                                      5   ??? (libsqlite3.dylib + 190468) [0x1bbf38804]
+                                                                                        3   ??? (libsqlite3.dylib + 209468) [0x1bbf3d23c]
+                                                                                          3   ??? (libsqlite3.dylib + 328664) [0x1bbf5a3d8]
+                                                                                            3   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                              3   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                                3   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                  3   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                                                                                        2   ??? (libsqlite3.dylib + 220316) [0x1bbf3fc9c]
+                                                                                          2   ??? (libsqlite3.dylib + 328664) [0x1bbf5a3d8]
+                                                                                            2   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                              2   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                                2   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                  1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                                                                                                  1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [142])>
+                                                                    4   ??? (BackgroundShortcutRunner + 321624) [0x100caa858]
+                                                                      4   ??? (ToolKit + 2786692) [0x1de318584]
+                                                                        4   ??? (BackgroundShortcutRunner + 384476) [0x100cb9ddc]
+                                                                          4   ??? (BackgroundShortcutRunner + 327560) [0x100cabf88]
+                                                                            4   ??? (ToolKit + 4899192) [0x1de51c178]
+                                                                              4   ??? (GRDBInternal + 1070992) [0x1cbddb790]
+                                                                                4   ??? (GRDBInternal + 1071624) [0x1cbddba08]
+                                                                                  4   ??? (GRDBInternal + 50664) [0x1cbce25e8]
+                                                                                    4   ??? (libsqlite3.dylib + 190468) [0x1bbf38804]
+                                                                                      2   ??? (libsqlite3.dylib + 209468) [0x1bbf3d23c]
+                                                                                        2   ??? (libsqlite3.dylib + 328664) [0x1bbf5a3d8]
+                                                                                          2   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                            2   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                              2   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                2   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                                                                                      2   ??? (libsqlite3.dylib + 220316) [0x1bbf3fc9c]
+                                                                                        1   ??? (libsqlite3.dylib + 328684) [0x1bbf5a3ec]
+                                                                                          1   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                            1   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                              1   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                                                                                        1   ??? (libsqlite3.dylib + 328664) [0x1bbf5a3d8]
+                                                                                          1   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                            1   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                              1   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                                                                    3   ??? (BackgroundShortcutRunner + 324760) [0x100cab498]
+                                                                      3   ??? (ToolKit + 2786692) [0x1de318584]
+                                                                        3   ??? (BackgroundShortcutRunner + 384752) [0x100cb9ef0]
+                                                                          3   ??? (BackgroundShortcutRunner + 329392) [0x100cac6b0]
+                                                                            3   ??? (ToolKit + 4899860) [0x1de51c414]
+                                                                              3   ??? (GRDBInternal + 338324) [0x1cbd28994]
+                                                                                3   ??? (GRDBInternal + 338144) [0x1cbd288e0]
+                                                                                  3   ??? (GRDBInternal + 50664) [0x1cbce25e8]
+                                                                                    3   ??? (libsqlite3.dylib + 190468) [0x1bbf38804]
+                                                                                      3   ??? (libsqlite3.dylib + 209468) [0x1bbf3d23c]
+                                                                                        3   ??? (libsqlite3.dylib + 328664) [0x1bbf5a3d8]
+                                                                                          3   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                            3   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                              3   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                2   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                                                                                                1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [142])>
+                                                                    3   ??? (BackgroundShortcutRunner + 325364) [0x100cab6f4]
+                                                                      3   ??? (ToolKit + 2786692) [0x1de318584]
+                                                                        3   ??? (BackgroundShortcutRunner + 384780) [0x100cb9f0c]
+                                                                          3   ??? (BackgroundShortcutRunner + 329816) [0x100cac858]
+                                                                            3   ??? (ToolKit + 4903980) [0x1de51d42c]
+                                                                              3   ??? (GRDBInternal + 338324) [0x1cbd28994]
+                                                                                3   ??? (GRDBInternal + 338144) [0x1cbd288e0]
+                                                                                  3   ??? (GRDBInternal + 50664) [0x1cbce25e8]
+                                                                                    3   ??? (libsqlite3.dylib + 190468) [0x1bbf38804]
+                                                                                      3   ??? (libsqlite3.dylib + 209468) [0x1bbf3d23c]
+                                                                                        2   ??? (libsqlite3.dylib + 328664) [0x1bbf5a3d8]
+                                                                                          2   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                            2   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                              2   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                2   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                                                                                        1   ??? (libsqlite3.dylib + 328748) [0x1bbf5a42c]
+                                                                                          1   ??? (libsqlite3.dylib + 323052) [0x1bbf58dec]
+                                                                                            1   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                              1   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                                1   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                  1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                                                                    3   ??? (BackgroundShortcutRunner + 322916) [0x100caad64]
+                                                                      3   ??? (ToolKit + 2786692) [0x1de318584]
+                                                                        3   ??? (BackgroundShortcutRunner + 384560) [0x100cb9e30]
+                                                                          3   ??? (BackgroundShortcutRunner + 328176) [0x100cac1f0]
+                                                                            3   ??? (ToolKit + 4903432) [0x1de51d208]
+                                                                              3   ??? (GRDBInternal + 338324) [0x1cbd28994]
+                                                                                3   ??? (GRDBInternal + 338144) [0x1cbd288e0]
+                                                                                  3   ??? (GRDBInternal + 50664) [0x1cbce25e8]
+                                                                                    3   ??? (libsqlite3.dylib + 190468) [0x1bbf38804]
+                                                                                      2   ??? (libsqlite3.dylib + 209468) [0x1bbf3d23c]
+                                                                                        2   ??? (libsqlite3.dylib + 328664) [0x1bbf5a3d8]
+                                                                                          2   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                            2   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                              2   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                2   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                                                                                      1   ??? (libsqlite3.dylib + 220316) [0x1bbf3fc9c]
+                                                                                        1   ??? (libsqlite3.dylib + 328664) [0x1bbf5a3d8]
+                                                                                          1   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                            1   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                              1   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                                                                    2   ??? (BackgroundShortcutRunner + 323184) [0x100caae70]
+                                                                      2   ??? (ToolKit + 2786692) [0x1de318584]
+                                                                        2   ??? (BackgroundShortcutRunner + 384620) [0x100cb9e6c]
+                                                                          2   ??? (BackgroundShortcutRunner + 328524) [0x100cac34c]
+                                                                            2   ??? (ToolKit + 4899572) [0x1de51c2f4]
+                                                                              2   ??? (GRDBInternal + 338324) [0x1cbd28994]
+                                                                                2   ??? (GRDBInternal + 338144) [0x1cbd288e0]
+                                                                                  2   ??? (GRDBInternal + 50664) [0x1cbce25e8]
+                                                                                    2   ??? (libsqlite3.dylib + 190468) [0x1bbf38804]
+                                                                                      2   ??? (libsqlite3.dylib + 209468) [0x1bbf3d23c]
+                                                                                        2   ??? (libsqlite3.dylib + 328664) [0x1bbf5a3d8]
+                                                                                          2   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                            2   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                              2   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                                                                                                1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [142])>
+                                                                    1   ??? (BackgroundShortcutRunner + 325940) [0x100cab934]
+                                                                      1   ??? (ToolKit + 2786692) [0x1de318584]
+                                                                        1   ??? (BackgroundShortcutRunner + 384864) [0x100cb9f60]
+                                                                          1   ??? (BackgroundShortcutRunner + 332252) [0x100cad1dc]
+                                                                            1   ??? (ToolKit + 4903660) [0x1de51d2ec]
+                                                                              1   ??? (GRDBInternal + 338324) [0x1cbd28994]
+                                                                                1   ??? (GRDBInternal + 338144) [0x1cbd288e0]
+                                                                                  1   ??? (GRDBInternal + 50664) [0x1cbce25e8]
+                                                                                    1   ??? (libsqlite3.dylib + 190468) [0x1bbf38804]
+                                                                                      1   ??? (libsqlite3.dylib + 220316) [0x1bbf3fc9c]
+                                                                                        1   ??? (libsqlite3.dylib + 328664) [0x1bbf5a3d8]
+                                                                                          1   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                            1   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                              1   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                                                                    1   ??? (BackgroundShortcutRunner + 325880) [0x100cab8f8]
+                                                                      1   ??? (ToolKit + 2786692) [0x1de318584]
+                                                                        1   ??? (BackgroundShortcutRunner + 384836) [0x100cb9f44]
+                                                                          1   ??? (BackgroundShortcutRunner + 330036) [0x100cac934]
+                                                                            1   ??? (ToolKit + 4899356) [0x1de51c21c]
+                                                                              1   ??? (GRDBInternal + 338324) [0x1cbd28994]
+                                                                                1   ??? (GRDBInternal + 338144) [0x1cbd288e0]
+                                                                                  1   ??? (GRDBInternal + 50664) [0x1cbce25e8]
+                                                                                    1   ??? (libsqlite3.dylib + 190468) [0x1bbf38804]
+                                                                                      1   ??? (libsqlite3.dylib + 209468) [0x1bbf3d23c]
+                                                                                        1   ??? (libsqlite3.dylib + 328748) [0x1bbf5a42c]
+                                                                                          1   ??? (libsqlite3.dylib + 323052) [0x1bbf58dec]
+                                                                                            1   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                              1   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                                1   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                  1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [142])>
+                                      1   ??? (libdispatch.dylib + 74032) [0x1cc76f130]
+                                        1   ??? (libdispatch.dylib + 114612) [0x1cc778fb4]
+                                          1   ??? (libswiftDispatch.dylib + 6700) [0x1ad435a2c]
+                                            1   ??? (libswiftDispatch.dylib + 5956) [0x1ad435744]
+                                              1   ??? (libswiftDispatch.dylib + 6448) [0x1ad435930]
+                                                1   ??? (libswiftDispatch.dylib + 6592) [0x1ad4359c0]
+                                                  1   ??? (libswiftDispatch.dylib + 6660) [0x1ad435a04]
+                                                    1   ??? (GRDBInternal + 16356) [0x1cbcd9fe4]
+                                                      1   ??? (GRDBInternal + 16152) [0x1cbcd9f18]
+                                                        1   ??? (ToolKit + 733416) [0x1de1230e8]
+                                                          1   ??? (ToolKit + 89804) [0x1de085ecc]
+                                                            1   ??? (ToolKit + 2796228) [0x1de31aac4]
+                                                              1   ??? (ToolKit + 2793988) [0x1de31a204]
+                                                                1   ??? (BackgroundShortcutRunner + 384324) [0x100cb9d44]
+                                                                  1   ??? (BackgroundShortcutRunner + 325144) [0x100cab618]
+                                                                    1   ??? (ToolKit + 2786692) [0x1de318584]
+                                                                      1   ??? (BackgroundShortcutRunner + 384808) [0x100cb9f28]
+                                                                        1   ??? (BackgroundShortcutRunner + 329696) [0x100cac7e0]
+                                                                          1   ??? (ToolKit + 4899988) [0x1de51c494]
+                                                                            1   ??? (ToolKit + 4945772) [0x1de52776c]
+                                                                              1   ??? (GRDBInternal + 338324) [0x1cbd28994]
+                                                                                1   ??? (GRDBInternal + 338144) [0x1cbd288e0]
+                                                                                  1   ??? (GRDBInternal + 50664) [0x1cbce25e8]
+                                                                                    1   ??? (libsqlite3.dylib + 190468) [0x1bbf38804]
+                                                                                      1   ??? (libsqlite3.dylib + 209468) [0x1bbf3d23c]
+                                                                                        1   ??? (libsqlite3.dylib + 328664) [0x1bbf5a3d8]
+                                                                                          1   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                            1   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                              1   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [142])>
+            1   ??? (BackgroundShortcutRunner + 223392) [0x100c928a0]
+              1   ??? (BackgroundShortcutRunner + 38924) [0x100c6580c]
+                1   ??? (ToolKit + 2793560) [0x1de31a058]
+                  1   ??? (ToolKit + 2783440) [0x1de3178d0]
+                    1   ??? (ToolKit + 733524) [0x1de123154]
+                      1   ??? (GRDBInternal + 306484) [0x1cbd20d34]
+                        1   ??? (GRDBInternal + 306108) [0x1cbd20bbc]
+                          1   ??? (GRDBInternal + 14272) [0x1cbcd97c0]
+                            1   ??? (libswiftDispatch.dylib + 4968) [0x1ad435368]
+                              1   ??? (libswiftDispatch.dylib + 5116) [0x1ad4353fc]
+                                1   ??? (libswiftDispatch.dylib + 5560) [0x1ad4355b8]
+                                  1   ??? (libswiftDispatch.dylib + 5920) [0x1ad435720]
+                                    1   ??? (libswiftDispatch.dylib + 6156) [0x1ad43580c]
+                                      1   ??? (libdispatch.dylib + 73704) [0x1cc76efe8]
+                                        1   ??? (libdispatch.dylib + 75264) [0x1cc76f600]
+                                          1   ??? (libdispatch.dylib + 114612) [0x1cc778fb4]
+                                            1   ??? (libswiftDispatch.dylib + 6700) [0x1ad435a2c]
+                                              1   ??? (libswiftDispatch.dylib + 5956) [0x1ad435744]
+                                                1   ??? (libswiftDispatch.dylib + 6448) [0x1ad435930]
+                                                  1   ??? (libswiftDispatch.dylib + 6592) [0x1ad4359c0]
+                                                    1   ??? (libswiftDispatch.dylib + 6660) [0x1ad435a04]
+                                                      1   ??? (GRDBInternal + 16356) [0x1cbcd9fe4]
+                                                        1   ??? (GRDBInternal + 16152) [0x1cbcd9f18]
+                                                          1   ??? (ToolKit + 733416) [0x1de1230e8]
+                                                            1   ??? (ToolKit + 89804) [0x1de085ecc]
+                                                              1   ??? (ToolKit + 2796228) [0x1de31aac4]
+                                                                1   ??? (ToolKit + 2793988) [0x1de31a204]
+                                                                  1   ??? (BackgroundShortcutRunner + 51584) [0x100c68980]
+                                                                    1   ??? (BackgroundShortcutRunner + 44788) [0x100c66ef4]
+                                                                      1   ??? (WorkflowKit + 3921000) [0x1f1305468]
+                                                                        1   ??? (WorkflowKit + 3921936) [0x1f1305810]
+                                                                          1   ??? (WorkflowKit + 3928488) [0x1f13071a8]
+                                                                            1   ??? (ToolKit + 2796944) [0x1de31ad90]
+                                                                              1   ??? (ToolKit + 2786948) [0x1de318684]
+                                                                                1   ??? (ToolKit + 2786692) [0x1de318584]
+                                                                                  1   ??? (WorkflowKit + 3948832) [0x1f130c120]
+                                                                                    1   ??? (WorkflowKit + 3929596) [0x1f13075fc]
+                                                                                      1   ??? (ToolKit + 4908328) [0x1de51e528]
+                                                                                        1   ??? (ToolKit + 4945772) [0x1de52776c]
+                                                                                          1   ??? (GRDBInternal + 1081140) [0x1cbdddf34]
+                                                                                            1   ??? (GRDBInternal + 1081604) [0x1cbdde104]
+                                                                                              1   ??? (ToolKit + 807604) [0x1de1352b4]
+                                                                                                1   ??? (GRDBInternal + 338324) [0x1cbd28994]
+                                                                                                  1   ??? (GRDBInternal + 338144) [0x1cbd288e0]
+                                                                                                    1   ??? (GRDBInternal + 50664) [0x1cbce25e8]
+                                                                                                      1   ??? (libsqlite3.dylib + 190468) [0x1bbf38804]
+                                                                                                        1   ??? (libsqlite3.dylib + 209468) [0x1bbf3d23c]
+                                                                                                          1   ??? (libsqlite3.dylib + 328664) [0x1bbf5a3d8]
+                                                                                                            1   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                                              1   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                                                1   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                                  1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+      19  ??? (BackgroundShortcutRunner + 389372) [0x100cbb0fc]
+        19  ??? (BackgroundShortcutRunner + 16924) [0x100c6021c]
+          15  ??? (BackgroundShortcutRunner + 196868) [0x100c8c104]
+            15  ??? (BackgroundShortcutRunner + 105228) [0x100c75b0c]
+              15  ??? (ToolKit + 2793560) [0x1de31a058]
+                15  ??? (ToolKit + 2783440) [0x1de3178d0]
+                  15  ??? (ToolKit + 733524) [0x1de123154]
+                    15  ??? (GRDBInternal + 306484) [0x1cbd20d34]
+                      15  ??? (GRDBInternal + 306108) [0x1cbd20bbc]
+                        15  ??? (GRDBInternal + 14272) [0x1cbcd97c0]
+                          15  ??? (libswiftDispatch.dylib + 4968) [0x1ad435368]
+                            15  ??? (libswiftDispatch.dylib + 5116) [0x1ad4353fc]
+                              15  ??? (libswiftDispatch.dylib + 5560) [0x1ad4355b8]
+                                15  ??? (libswiftDispatch.dylib + 5920) [0x1ad435720]
+                                  15  ??? (libswiftDispatch.dylib + 6156) [0x1ad43580c]
+                                    15  ??? (libdispatch.dylib + 73704) [0x1cc76efe8]
+                                      15  ??? (libdispatch.dylib + 75264) [0x1cc76f600]
+                                        15  ??? (libdispatch.dylib + 114612) [0x1cc778fb4]
+                                          15  ??? (libswiftDispatch.dylib + 6700) [0x1ad435a2c]
+                                            15  ??? (libswiftDispatch.dylib + 5956) [0x1ad435744]
+                                              15  ??? (libswiftDispatch.dylib + 6448) [0x1ad435930]
+                                                15  ??? (libswiftDispatch.dylib + 6592) [0x1ad4359c0]
+                                                  15  ??? (libswiftDispatch.dylib + 6660) [0x1ad435a04]
+                                                    15  ??? (GRDBInternal + 16356) [0x1cbcd9fe4]
+                                                      15  ??? (GRDBInternal + 16152) [0x1cbcd9f18]
+                                                        15  ??? (ToolKit + 733416) [0x1de1230e8]
+                                                          15  ??? (ToolKit + 89804) [0x1de085ecc]
+                                                            15  ??? (ToolKit + 2796228) [0x1de31aac4]
+                                                              15  ??? (ToolKit + 2793988) [0x1de31a204]
+                                                                15  ??? (BackgroundShortcutRunner + 115780) [0x100c78444]
+                                                                  15  ??? (BackgroundShortcutRunner + 105576) [0x100c75c68]
+                                                                    15  ??? (BackgroundShortcutRunner + 103512) [0x100c75458]
+                                                                      15  ??? (ToolKit + 2786692) [0x1de318584]
+                                                                        15  ??? (BackgroundShortcutRunner + 115844) [0x100c78484]
+                                                                          7   ??? (BackgroundShortcutRunner + 112772) [0x100c77884]
+                                                                            7   ??? (ToolKit + 4910636) [0x1de51ee2c]
+                                                                              7   ??? (GRDBInternal + 338324) [0x1cbd28994]
+                                                                                7   ??? (GRDBInternal + 338144) [0x1cbd288e0]
+                                                                                  7   ??? (GRDBInternal + 50664) [0x1cbce25e8]
+                                                                                    7   ??? (libsqlite3.dylib + 190468) [0x1bbf38804]
+                                                                                      7   ??? (libsqlite3.dylib + 209468) [0x1bbf3d23c]
+                                                                                        4   ??? (libsqlite3.dylib + 328664) [0x1bbf5a3d8]
+                                                                                          4   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                            4   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                              4   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                3   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                                                                                                1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [142])>
+                                                                                        3   ??? (libsqlite3.dylib + 328748) [0x1bbf5a42c]
+                                                                                          3   ??? (libsqlite3.dylib + 323052) [0x1bbf58dec]
+                                                                                            3   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                              3   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                                3   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                  3   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                                                                          3   ??? (BackgroundShortcutRunner + 112168) [0x100c77628]
+                                                                            3   ??? (ToolKit + 4913580) [0x1de51f9ac]
+                                                                              3   ??? (GRDBInternal + 338324) [0x1cbd28994]
+                                                                                3   ??? (GRDBInternal + 338144) [0x1cbd288e0]
+                                                                                  3   ??? (GRDBInternal + 50664) [0x1cbce25e8]
+                                                                                    3   ??? (libsqlite3.dylib + 190468) [0x1bbf38804]
+                                                                                      3   ??? (libsqlite3.dylib + 209468) [0x1bbf3d23c]
+                                                                                        2   ??? (libsqlite3.dylib + 328664) [0x1bbf5a3d8]
+                                                                                          2   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                            2   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                              2   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                2   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                                                                                        1   ??? (libsqlite3.dylib + 328748) [0x1bbf5a42c]
+                                                                                          1   ??? (libsqlite3.dylib + 317456) [0x1bbf57810]
+                                                                                            1   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                              1   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                                1   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                  1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                                                                          3   ??? (BackgroundShortcutRunner + 110324) [0x100c76ef4]
+                                                                            3   ??? (ToolKit + 4912400) [0x1de51f510]
+                                                                              3   ??? (GRDBInternal + 338324) [0x1cbd28994]
+                                                                                3   ??? (GRDBInternal + 338144) [0x1cbd288e0]
+                                                                                  3   ??? (GRDBInternal + 50664) [0x1cbce25e8]
+                                                                                    3   ??? (libsqlite3.dylib + 190468) [0x1bbf38804]
+                                                                                      3   ??? (libsqlite3.dylib + 209468) [0x1bbf3d23c]
+                                                                                        1   ??? (libsqlite3.dylib + 328748) [0x1bbf5a42c]
+                                                                                          1   ??? (libsqlite3.dylib + 317456) [0x1bbf57810]
+                                                                                            1   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                              1   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                                1   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                  1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                                                                                        1   ??? (libsqlite3.dylib + 328692) [0x1bbf5a3f4]
+                                                                                          1   ??? (libsqlite3.dylib + 315704) [0x1bbf57138]
+                                                                                            1   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                              1   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                                1   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                  1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [142])>
+                                                                                        1   ??? (libsqlite3.dylib + 328664) [0x1bbf5a3d8]
+                                                                                          1   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                            1   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                              1   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                                                                          1   ??? (BackgroundShortcutRunner + 113684) [0x100c77c14]
+                                                                            1   ??? (ToolKit + 4914068) [0x1de51fb94]
+                                                                              1   ??? (GRDBInternal + 338324) [0x1cbd28994]
+                                                                                1   ??? (GRDBInternal + 338144) [0x1cbd288e0]
+                                                                                  1   ??? (GRDBInternal + 50664) [0x1cbce25e8]
+                                                                                    1   ??? (libsqlite3.dylib + 190468) [0x1bbf38804]
+                                                                                      1   ??? (libsqlite3.dylib + 209468) [0x1bbf3d23c]
+                                                                                        1   ??? (libsqlite3.dylib + 328748) [0x1bbf5a42c]
+                                                                                          1   ??? (libsqlite3.dylib + 323052) [0x1bbf58dec]
+                                                                                            1   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                              1   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                                1   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                  1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                                                                          1   ??? (BackgroundShortcutRunner + 110576) [0x100c76ff0]
+                                                                            1   ??? (ToolKit + 4912780) [0x1de51f68c]
+                                                                              1   ??? (GRDBInternal + 338324) [0x1cbd28994]
+                                                                                1   ??? (GRDBInternal + 338144) [0x1cbd288e0]
+                                                                                  1   ??? (GRDBInternal + 50664) [0x1cbce25e8]
+                                                                                    1   ??? (libsqlite3.dylib + 190468) [0x1bbf38804]
+                                                                                      1   ??? (libsqlite3.dylib + 209468) [0x1bbf3d23c]
+                                                                                        1   ??? (libsqlite3.dylib + 328748) [0x1bbf5a42c]
+                                                                                          1   ??? (libsqlite3.dylib + 323052) [0x1bbf58dec]
+                                                                                            1   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                              1   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                                1   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                  1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+          4   ??? (BackgroundShortcutRunner + 203668) [0x100c8db94]
+            4   ??? (BackgroundShortcutRunner + 93732) [0x100c72e24]
+              4   ??? (BackgroundShortcutRunner + 102024) [0x100c74e88]
+                4   ??? (ToolKit + 2793560) [0x1de31a058]
+                  4   ??? (ToolKit + 2783440) [0x1de3178d0]
+                    4   ??? (ToolKit + 733524) [0x1de123154]
+                      4   ??? (GRDBInternal + 306484) [0x1cbd20d34]
+                        4   ??? (GRDBInternal + 306108) [0x1cbd20bbc]
+                          4   ??? (GRDBInternal + 14272) [0x1cbcd97c0]
+                            4   ??? (libswiftDispatch.dylib + 4968) [0x1ad435368]
+                              4   ??? (libswiftDispatch.dylib + 5116) [0x1ad4353fc]
+                                4   ??? (libswiftDispatch.dylib + 5560) [0x1ad4355b8]
+                                  4   ??? (libswiftDispatch.dylib + 5920) [0x1ad435720]
+                                    4   ??? (libswiftDispatch.dylib + 6156) [0x1ad43580c]
+                                      4   ??? (libdispatch.dylib + 73704) [0x1cc76efe8]
+                                        4   ??? (libdispatch.dylib + 75264) [0x1cc76f600]
+                                          4   ??? (libdispatch.dylib + 114612) [0x1cc778fb4]
+                                            4   ??? (libswiftDispatch.dylib + 6700) [0x1ad435a2c]
+                                              4   ??? (libswiftDispatch.dylib + 5956) [0x1ad435744]
+                                                4   ??? (libswiftDispatch.dylib + 6448) [0x1ad435930]
+                                                  4   ??? (libswiftDispatch.dylib + 6592) [0x1ad4359c0]
+                                                    4   ??? (libswiftDispatch.dylib + 6660) [0x1ad435a04]
+                                                      4   ??? (GRDBInternal + 16356) [0x1cbcd9fe4]
+                                                        4   ??? (GRDBInternal + 16152) [0x1cbcd9f18]
+                                                          4   ??? (ToolKit + 733416) [0x1de1230e8]
+                                                            4   ??? (ToolKit + 89804) [0x1de085ecc]
+                                                              4   ??? (ToolKit + 2796228) [0x1de31aac4]
+                                                                4   ??? (ToolKit + 2793988) [0x1de31a204]
+                                                                  4   ??? (BackgroundShortcutRunner + 116488) [0x100c78708]
+                                                                    4   ??? (BackgroundShortcutRunner + 102596) [0x100c750c4]
+                                                                      4   ??? (BackgroundShortcutRunner + 103512) [0x100c75458]
+                                                                        4   ??? (ToolKit + 2786692) [0x1de318584]
+                                                                          4   ??? (BackgroundShortcutRunner + 115844) [0x100c78484]
+                                                                            3   ??? (BackgroundShortcutRunner + 109316) [0x100c76b04]
+                                                                              3   ??? (ToolKit + 4911736) [0x1de51f278]
+                                                                                3   ??? (GRDBInternal + 338324) [0x1cbd28994]
+                                                                                  3   ??? (GRDBInternal + 338144) [0x1cbd288e0]
+                                                                                    3   ??? (GRDBInternal + 50664) [0x1cbce25e8]
+                                                                                      3   ??? (libsqlite3.dylib + 190468) [0x1bbf38804]
+                                                                                        3   ??? (libsqlite3.dylib + 220316) [0x1bbf3fc9c]
+                                                                                          3   ??? (libsqlite3.dylib + 328664) [0x1bbf5a3d8]
+                                                                                            3   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                              3   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                                3   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                  3   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                                                                            1   ??? (BackgroundShortcutRunner + 110576) [0x100c76ff0]
+                                                                              1   ??? (ToolKit + 4912780) [0x1de51f68c]
+                                                                                1   ??? (GRDBInternal + 338324) [0x1cbd28994]
+                                                                                  1   ??? (GRDBInternal + 338144) [0x1cbd288e0]
+                                                                                    1   ??? (GRDBInternal + 50664) [0x1cbce25e8]
+                                                                                      1   ??? (libsqlite3.dylib + 190468) [0x1bbf38804]
+                                                                                        1   ??? (libsqlite3.dylib + 209468) [0x1bbf3d23c]
+                                                                                          1   ??? (libsqlite3.dylib + 328664) [0x1bbf5a3d8]
+                                                                                            1   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                              1   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                                1   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                  1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+    6   ??? (ToolKit + 1018108) [0x1de1688fc]
+      6   ??? (ToolKit + 1014184) [0x1de1679a8]
+        6   ??? (ToolKit + 1012848) [0x1de167470]
+          6   ??? (ToolKit + 2792824) [0x1de319d78]
+            6   ??? (ToolKit + 1018108) [0x1de1688fc]
+              3   ??? (ToolKit + 2789040) [0x1de318eb0]
+                3   ??? (ToolKit + 157308) [0x1de09667c]
+                  3   ??? (GRDBInternal + 306484) [0x1cbd20d34]
+                    3   ??? (GRDBInternal + 306108) [0x1cbd20bbc]
+                      3   ??? (GRDBInternal + 14272) [0x1cbcd97c0]
+                        3   ??? (libswiftDispatch.dylib + 4968) [0x1ad435368]
+                          3   ??? (libswiftDispatch.dylib + 5116) [0x1ad4353fc]
+                            3   ??? (libswiftDispatch.dylib + 5560) [0x1ad4355b8]
+                              3   ??? (libswiftDispatch.dylib + 5920) [0x1ad435720]
+                                3   ??? (libswiftDispatch.dylib + 6156) [0x1ad43580c]
+                                  3   ??? (libdispatch.dylib + 74032) [0x1cc76f130]
+                                    3   ??? (libdispatch.dylib + 114612) [0x1cc778fb4]
+                                      3   ??? (libswiftDispatch.dylib + 6700) [0x1ad435a2c]
+                                        3   ??? (libswiftDispatch.dylib + 5956) [0x1ad435744]
+                                          3   ??? (libswiftDispatch.dylib + 6448) [0x1ad435930]
+                                            3   ??? (libswiftDispatch.dylib + 6592) [0x1ad4359c0]
+                                              3   ??? (libswiftDispatch.dylib + 6660) [0x1ad435a04]
+                                                3   ??? (GRDBInternal + 16356) [0x1cbcd9fe4]
+                                                  3   ??? (GRDBInternal + 16152) [0x1cbcd9f18]
+                                                    3   ??? (ToolKit + 87772) [0x1de0856dc]
+                                                      3   ??? (ToolKit + 89804) [0x1de085ecc]
+                                                        3   ??? (ToolKit + 171236) [0x1de099ce4]
+                                                          3   ??? (GRDBInternal + 83576) [0x1cbcea678]
+                                                            3   ??? (GRDBInternal + 17108) [0x1cbcda2d4]
+                                                              3   ??? (GRDBInternal + 11748) [0x1cbcd8de4]
+                                                                3   ??? (GRDBInternal + 50664) [0x1cbce25e8]
+                                                                  3   ??? (libsqlite3.dylib + 190468) [0x1bbf38804]
+                                                                    3   ??? (libsqlite3.dylib + 235476) [0x1bbf437d4]
+                                                                      3   ??? (libsqlite3.dylib + 93984) [0x1bbf20f20]
+                                                                        3   ??? (libsqlite3.dylib + 261960) [0x1bbf49f48]
+                                                                          3   ??? (libsqlite3.dylib + 263060) [0x1bbf4a394]
+                                                                            3   ??? (libsqlite3.dylib + 331368) [0x1bbf5ae68]
+                                                                              3   ??? (libsqlite3.dylib + 720604) [0x1bbfb9edc]
+                                                                                3   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                  3   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                    2   <on behalf of UNKNOWN [142] (originated by UNKNOWN [142])>
+                                                                                    1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+              3   ??? (ToolKit + 2788740) [0x1de318d84]
+                3   ??? (BackgroundShortcutRunner + 17768) [0x100c60568]
+                  2   ??? (BackgroundShortcutRunner + 146912) [0x100c7fde0]
+                    2   ??? (BackgroundShortcutRunner + 171796) [0x100c85f14]
+                      2   ??? (ToolKit + 2793560) [0x1de31a058]
+                        2   ??? (ToolKit + 2783440) [0x1de3178d0]
+                          2   ??? (ToolKit + 733524) [0x1de123154]
+                            2   ??? (GRDBInternal + 306484) [0x1cbd20d34]
+                              2   ??? (GRDBInternal + 306108) [0x1cbd20bbc]
+                                2   ??? (GRDBInternal + 14272) [0x1cbcd97c0]
+                                  2   ??? (libswiftDispatch.dylib + 4968) [0x1ad435368]
+                                    2   ??? (libswiftDispatch.dylib + 5116) [0x1ad4353fc]
+                                      2   ??? (libswiftDispatch.dylib + 5560) [0x1ad4355b8]
+                                        2   ??? (libswiftDispatch.dylib + 5920) [0x1ad435720]
+                                          2   ??? (libswiftDispatch.dylib + 6156) [0x1ad43580c]
+                                            2   ??? (libdispatch.dylib + 74032) [0x1cc76f130]
+                                              2   ??? (libdispatch.dylib + 114612) [0x1cc778fb4]
+                                                2   ??? (libswiftDispatch.dylib + 6700) [0x1ad435a2c]
+                                                  2   ??? (libswiftDispatch.dylib + 5956) [0x1ad435744]
+                                                    2   ??? (libswiftDispatch.dylib + 6448) [0x1ad435930]
+                                                      2   ??? (libswiftDispatch.dylib + 6592) [0x1ad4359c0]
+                                                        2   ??? (libswiftDispatch.dylib + 6660) [0x1ad435a04]
+                                                          2   ??? (GRDBInternal + 16356) [0x1cbcd9fe4]
+                                                            2   ??? (GRDBInternal + 16152) [0x1cbcd9f18]
+                                                              2   ??? (ToolKit + 733416) [0x1de1230e8]
+                                                                2   ??? (ToolKit + 89804) [0x1de085ecc]
+                                                                  2   ??? (ToolKit + 2796228) [0x1de31aac4]
+                                                                    2   ??? (ToolKit + 2793988) [0x1de31a204]
+                                                                      2   ??? (BackgroundShortcutRunner + 382480) [0x100cb9610]
+                                                                        2   ??? (BackgroundShortcutRunner + 306476) [0x100ca6d2c]
+                                                                          2   ??? (ToolKit + 2786692) [0x1de318584]
+                                                                            2   ??? (BackgroundShortcutRunner + 382508) [0x100cb962c]
+                                                                              2   ??? (BackgroundShortcutRunner + 307476) [0x100ca7114]
+                                                                                2   ??? (ToolKit + 3171060) [0x1de3762f4]
+                                                                                  1   ??? (ToolKit + 3176644) [0x1de3778c4]
+                                                                                    1   ??? (ToolKit + 4903432) [0x1de51d208]
+                                                                                      1   ??? (GRDBInternal + 338324) [0x1cbd28994]
+                                                                                        1   ??? (GRDBInternal + 338144) [0x1cbd288e0]
+                                                                                          1   ??? (GRDBInternal + 50664) [0x1cbce25e8]
+                                                                                            1   ??? (libsqlite3.dylib + 190468) [0x1bbf38804]
+                                                                                              1   ??? (libsqlite3.dylib + 220316) [0x1bbf3fc9c]
+                                                                                                1   ??? (libsqlite3.dylib + 328664) [0x1bbf5a3d8]
+                                                                                                  1   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                                    1   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                                      1   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                        1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [142])>
+                                                                                  1   ??? (ToolKit + 3173344) [0x1de376be0]
+                                                                                    1   ??? (ToolKit + 4899572) [0x1de51c2f4]
+                                                                                      1   ??? (GRDBInternal + 338324) [0x1cbd28994]
+                                                                                        1   ??? (GRDBInternal + 338144) [0x1cbd288e0]
+                                                                                          1   ??? (GRDBInternal + 50664) [0x1cbce25e8]
+                                                                                            1   ??? (libsqlite3.dylib + 190468) [0x1bbf38804]
+                                                                                              1   ??? (libsqlite3.dylib + 209468) [0x1bbf3d23c]
+                                                                                                1   ??? (libsqlite3.dylib + 328664) [0x1bbf5a3d8]
+                                                                                                  1   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                                    1   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                                      1   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                        1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+                  1   ??? (BackgroundShortcutRunner + 140036) [0x100c7e304]
+                    1   ??? (BackgroundShortcutRunner + 179032) [0x100c87b58]
+                      1   ??? (ToolKit + 733524) [0x1de123154]
+                        1   ??? (GRDBInternal + 306484) [0x1cbd20d34]
+                          1   ??? (GRDBInternal + 306108) [0x1cbd20bbc]
+                            1   ??? (GRDBInternal + 14272) [0x1cbcd97c0]
+                              1   ??? (libswiftDispatch.dylib + 4968) [0x1ad435368]
+                                1   ??? (libswiftDispatch.dylib + 5116) [0x1ad4353fc]
+                                  1   ??? (libswiftDispatch.dylib + 5560) [0x1ad4355b8]
+                                    1   ??? (libswiftDispatch.dylib + 5920) [0x1ad435720]
+                                      1   ??? (libswiftDispatch.dylib + 6156) [0x1ad43580c]
+                                        1   ??? (libdispatch.dylib + 74032) [0x1cc76f130]
+                                          1   ??? (libdispatch.dylib + 114612) [0x1cc778fb4]
+                                            1   ??? (libswiftDispatch.dylib + 6700) [0x1ad435a2c]
+                                              1   ??? (libswiftDispatch.dylib + 5956) [0x1ad435744]
+                                                1   ??? (libswiftDispatch.dylib + 6448) [0x1ad435930]
+                                                  1   ??? (libswiftDispatch.dylib + 6592) [0x1ad4359c0]
+                                                    1   ??? (libswiftDispatch.dylib + 6660) [0x1ad435a04]
+                                                      1   ??? (GRDBInternal + 16356) [0x1cbcd9fe4]
+                                                        1   ??? (GRDBInternal + 16152) [0x1cbcd9f18]
+                                                          1   ??? (ToolKit + 733416) [0x1de1230e8]
+                                                            1   ??? (ToolKit + 89804) [0x1de085ecc]
+                                                              1   ??? (BackgroundShortcutRunner + 371080) [0x100cb6988]
+                                                                1   ??? (BackgroundShortcutRunner + 180096) [0x100c87f80]
+                                                                  1   ??? (ToolKit + 4914896) [0x1de51fed0]
+                                                                    1   ??? (ToolKit + 2624664) [0x1de2f0c98]
+                                                                      1   ??? (GRDBInternal + 901736) [0x1cbdb2268]
+                                                                        1   ??? (GRDBInternal + 17108) [0x1cbcda2d4]
+                                                                          1   ??? (GRDBInternal + 11748) [0x1cbcd8de4]
+                                                                            1   ??? (GRDBInternal + 50664) [0x1cbce25e8]
+                                                                              1   ??? (libsqlite3.dylib + 190468) [0x1bbf38804]
+                                                                                1   ??? (libsqlite3.dylib + 211352) [0x1bbf3d998]
+                                                                                  1   ??? (libsqlite3.dylib + 753848) [0x1bbfc20b8]
+                                                                                    1   ??? (libsqlite3.dylib + 356128) [0x1bbf60f20]
+                                                                                      1   ??? (libsqlite3.dylib + 716472) [0x1bbfb8eb8]
+                                                                                        1   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                          1   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                            1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+    1   ??? (VoiceShortcutClient + 153104) [0x1d0f34610]
+      1   ??? (VoiceShortcutClient + 153312) [0x1d0f346e0]
+        1   ??? (VoiceShortcutClient + 153100) [0x1d0f3460c]
+          1   ??? (VoiceShortcutClient + 1158312) [0x1d1029ca8]
+            1   ??? (VoiceShortcutClient + 153104) [0x1d0f34610]
+              1   ??? (VoiceShortcutClient + 1162744) [0x1d102adf8]
+                1   ??? (ToolKit + 1018108) [0x1de1688fc]
+                  1   ??? (ToolKit + 4869628) [0x1de514dfc]
+                    1   ??? (BackgroundShortcutRunner + 16924) [0x100c6021c]
+                      1   ??? (BackgroundShortcutRunner + 131404) [0x100c7c14c]
+                        1   ??? (ToolKit + 3628820) [0x1de3e5f14]
+                          1   ??? (libswiftDispatch.dylib + 4968) [0x1ad435368]
+                            1   ??? (libswiftDispatch.dylib + 5116) [0x1ad4353fc]
+                              1   ??? (libswiftDispatch.dylib + 5560) [0x1ad4355b8]
+                                1   ??? (libswiftDispatch.dylib + 5920) [0x1ad435720]
+                                  1   ??? (libswiftDispatch.dylib + 6156) [0x1ad43580c]
+                                    1   ??? (libdispatch.dylib + 74032) [0x1cc76f130]
+                                      1   ??? (libdispatch.dylib + 114612) [0x1cc778fb4]
+                                        1   ??? (libswiftDispatch.dylib + 6700) [0x1ad435a2c]
+                                          1   ??? (libswiftDispatch.dylib + 5956) [0x1ad435744]
+                                            1   ??? (libswiftDispatch.dylib + 6448) [0x1ad435930]
+                                              1   ??? (libswiftDispatch.dylib + 6592) [0x1ad4359c0]
+                                                1   ??? (libswiftDispatch.dylib + 6660) [0x1ad435a04]
+                                                  1   ??? (ToolKit + 3634436) [0x1de3e7504]
+                                                    1   ??? (ToolKit + 3633508) [0x1de3e7164]
+                                                      1   ??? (ToolKit + 3634732) [0x1de3e762c]
+                                                        1   ??? (GRDBInternal + 306108) [0x1cbd20bbc]
+                                                          1   ??? (GRDBInternal + 14272) [0x1cbcd97c0]
+                                                            1   ??? (libswiftDispatch.dylib + 4968) [0x1ad435368]
+                                                              1   ??? (libswiftDispatch.dylib + 5116) [0x1ad4353fc]
+                                                                1   ??? (libswiftDispatch.dylib + 5560) [0x1ad4355b8]
+                                                                  1   ??? (libswiftDispatch.dylib + 5920) [0x1ad435720]
+                                                                    1   ??? (libswiftDispatch.dylib + 6156) [0x1ad43580c]
+                                                                      1   ??? (libdispatch.dylib + 74032) [0x1cc76f130]
+                                                                        1   ??? (libdispatch.dylib + 114612) [0x1cc778fb4]
+                                                                          1   ??? (libswiftDispatch.dylib + 6700) [0x1ad435a2c]
+                                                                            1   ??? (libswiftDispatch.dylib + 5956) [0x1ad435744]
+                                                                              1   ??? (libswiftDispatch.dylib + 6448) [0x1ad435930]
+                                                                                1   ??? (libswiftDispatch.dylib + 6592) [0x1ad4359c0]
+                                                                                  1   ??? (libswiftDispatch.dylib + 6660) [0x1ad435a04]
+                                                                                    1   ??? (GRDBInternal + 16356) [0x1cbcd9fe4]
+                                                                                      1   ??? (GRDBInternal + 16152) [0x1cbcd9f18]
+                                                                                        1   ??? (ToolKit + 3637496) [0x1de3e80f8]
+                                                                                          1   ??? (libsqlite3.dylib + 572232) [0x1bbf95b48]
+                                                                                            1   ??? (libsqlite3.dylib + 1233348) [0x1bc0371c4]
+                                                                                              1   ??? (libsqlite3.dylib + 412596) [0x1bbf6ebb4]
+                                                                                                1   ??? (libsqlite3.dylib + 332272) [0x1bbf5b1f0]
+                                                                                                  1   ??? (libsystem_kernel.dylib + 27740) [0x255b6ac5c]
+                                                                                                    1   <on behalf of UNKNOWN [142] (originated by UNKNOWN [88])>
+
+  Binary Images:
+           0x100c5c000 -                ???  com.apple.WorkflowKit.BackgroundShortcutRunner 10.0 (5037.111) <1ADEA8CA-9F26-35A9-A87E-72E44C37B897>  /System/Library/PrivateFrameworks/WorkflowKit.framework/XPCServices/BackgroundShortcutRunner.xpc/BackgroundShortcutRunner
+           0x19f881000 -        0x19f90d3b7  libswift_Concurrency.dylib                                     <1672554C-5C48-3600-AEF8-97F330B62C02>  /usr/lib/swift/libswift_Concurrency.dylib
+           0x1ad434000 -        0x1ad449d4f  libswiftDispatch.dylib                                         <E582289F-3AA6-3BB7-B77D-53420EFB6CD7>  /usr/lib/swift/libswiftDispatch.dylib
+           0x1bbf0a000 -        0x1bc0c276f  libsqlite3.dylib                                               <4246DE1C-A475-3951-AC26-C8941180588A>  /usr/lib/libsqlite3.dylib
+           0x1cbcd6000 -        0x1cbe4b867  GRDBInternal                                                   <1CA56EB6-062E-38B4-8F13-2F59F1A924CA>  /System/Library/PrivateFrameworks/GRDBInternal.framework/GRDBInternal
+           0x1cc75d000 -        0x1cc7a3d17  libdispatch.dylib                                              <8CDF4610-F6A5-39CB-94BF-687FE349A4BE>  /usr/lib/system/libdispatch.dylib
+           0x1d0f0f000 -        0x1d10bddb7  VoiceShortcutClient                                            <8C8FD163-6C76-3AFC-9B01-5613244E3718>  /System/Library/PrivateFrameworks/VoiceShortcutClient.framework/VoiceShortcutClient
+           0x1de070000 -        0x1de67ff5f  ToolKit                                                        <5045E4E7-E2AD-360B-A2BB-7876CE83846C>  /System/Library/PrivateFrameworks/ToolKit.framework/ToolKit
+           0x1f0f48000 -        0x1f19cab7b  WorkflowKit                                                    <4F160944-7B0F-3071-AB9E-D4CFBE661D9E>  /System/Library/PrivateFrameworks/WorkflowKit.framework/WorkflowKit
+           0x255b64000 -        0x255ba121b  libsystem_kernel.dylib                                         <5A7DC6BE-551B-3B29-A928-A4079A90D4D2>  /usr/lib/system/libsystem_kernel.dylib
+
+
+Powerstats for:   com.apple.StreamingUnzipService
+UUID:             985289FE-C37B-3E52-8294-7DAD2F9058AA
+Path:             /System/Library/PrivateFrameworks/StreamingZip.framework/XPCServices/com.apple.StreamingUnzipService.xpc/com.apple.StreamingUnzipService
+Identifier:       com.apple.StreamingUnzipService
+Version:          1.0 (1)
+Resource Coalition: 54 samples 555
+On Behalf Of:     54 samples appstored [345] (54 samples originated by nsurlsessiond [178])
+Architecture:     arm64
+Start time:       2026-12-03 12:07:07.993 -0500
+End time:         2026-12-03 12:08:23.043 -0500
+Num samples:      54 (10%)
+Energy:           416.94 uWh
+Primary state:    54 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Utility, Requested Thread QoS Utility, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 54 samples Active
+Power Source:     54 samples on Battery, 0 samples on AC
+  54  ??? (libsystem_pthread.dylib + 2320) [0x19e1a6910]
+    36  ??? (libsystem_pthread.dylib + 4664) [0x19e1a7238]
+      36  ??? (libdispatch.dylib + 87728) [0x1cc7726b0]
+        36  ??? (libdispatch.dylib + 89228) [0x1cc772c8c]
+          36  ??? (libdispatch.dylib + 46192) [0x1cc768470]
+            36  ??? (libdispatch.dylib + 42768) [0x1cc767710]
+              36  ??? (libdispatch.dylib + 130340) [0x1cc77cd24]
+                36  ??? (libdispatch.dylib + 42768) [0x1cc767710]
+                  36  ??? (libdispatch.dylib + 126088) [0x1cc77bc88]
+                    36  ??? (libdispatch.dylib + 114684) [0x1cc778ffc]
+                      36  ??? (libxpc.dylib + 118588) [0x19e221f3c]
+                        36  ??? (libxpc.dylib + 109204) [0x19e21fa94]
+                          36  ??? (Foundation + 210600) [0x19e77d6a8]
+                            36  ??? (Foundation + 210876) [0x19e77d7bc]
+                              36  ??? (Foundation + 213296) [0x19e77e130]
+                                36  ??? (Foundation + 216788) [0x19e77eed4]
+                                  36  ??? (com.apple.StreamingUnzipService + 61340) [0x100782f9c]
+                                    36  ??? (Foundation + 187388) [0x19e777bfc]
+                                      36  ??? (com.apple.StreamingUnzipService + 61836) [0x10078318c]
+                                        34  ??? (com.apple.StreamingUnzipService + 71208) [0x100785628]
+                                          34  ??? (com.apple.StreamingUnzipService + 18396) [0x1007787dc]
+                                            34  ??? (libsystem_kernel.dylib + 20528) [0x255b69030]
+                                              34  <on behalf of appstored [345] (originated by nsurlsessiond [178])>
+                                        2   ??? (libsystem_kernel.dylib + 25664) [0x255b6a440]
+                                          2   <on behalf of appstored [345] (originated by nsurlsessiond [178])>
+    18  ??? (libsystem_pthread.dylib + 4604) [0x19e1a71fc]
+      18  ??? (libdispatch.dylib + 86244) [0x1cc7720e4]
+        18  ??? (libdispatch.dylib + 84472) [0x1cc7719f8]
+          17  ??? (libdispatch.dylib + 23996) [0x1cc762dbc]
+            17  ??? (libdispatch.dylib + 26740) [0x1cc763874]
+              17  ??? (libdispatch.dylib + 114612) [0x1cc778fb4]
+                17  ??? (libdispatch.dylib + 7372) [0x1cc75eccc]
+                  17  ??? (com.apple.StreamingUnzipService + 30168) [0x10077b5d8]
+                    17  ??? (com.apple.StreamingUnzipService + 21888) [0x100779580]
+                      16  ??? (com.apple.StreamingUnzipService + 22544) [0x100779810]
+                        16  ??? (com.apple.StreamingUnzipService + 18396) [0x1007787dc]
+                          16  ??? (libsystem_kernel.dylib + 20528) [0x255b69030]
+                            16  <on behalf of appstored [345] (originated by nsurlsessiond [178])>
+                      1   ??? (com.apple.StreamingUnzipService + 22372) [0x100779764]
+                        1   ??? (com.apple.StreamingUnzipService + 19832) [0x100778d78]
+                          1   ??? (com.apple.StreamingUnzipService + 26288) [0x10077a6b0]
+                            1   ??? (com.apple.StreamingUnzipService + 26708) [0x10077a854]
+                              1   ??? (libsystem_kernel.dylib + 26516) [0x255b6a794]
+                                1   <on behalf of appstored [345] (originated by nsurlsessiond [178])>
+          1   ??? (libdispatch.dylib + 24360) [0x1cc762f28]
+            1   ??? (libdispatch.dylib + 26740) [0x1cc763874]
+              1   ??? (libdispatch.dylib + 114612) [0x1cc778fb4]
+                1   ??? (libdispatch.dylib + 7372) [0x1cc75eccc]
+                  1   ??? (com.apple.StreamingUnzipService + 30168) [0x10077b5d8]
+                    1   ??? (com.apple.StreamingUnzipService + 21888) [0x100779580]
+                      1   ??? (com.apple.StreamingUnzipService + 22544) [0x100779810]
+                        1   ??? (com.apple.StreamingUnzipService + 18396) [0x1007787dc]
+                          1   ??? (libsystem_kernel.dylib + 20528) [0x255b69030]
+                            1   <on behalf of appstored [345] (originated by nsurlsessiond [178])>
+
+  Binary Images:
+           0x100774000 -                ???  com.apple.StreamingUnzipService 1.0 (1) <985289FE-C37B-3E52-8294-7DAD2F9058AA>  /System/Library/PrivateFrameworks/StreamingZip.framework/XPCServices/com.apple.StreamingUnzipService.xpc/com.apple.StreamingUnzipService
+           0x19e1a6000 -        0x19e1b2247  libsystem_pthread.dylib                 <694C772A-A9F8-3AC0-9417-7C304043A771>  /usr/lib/system/libsystem_pthread.dylib
+           0x19e205000 -        0x19e2664af  libxpc.dylib                            <2F319DF2-DF97-31F1-920A-AC20D14E1737>  /usr/lib/system/libxpc.dylib
+           0x19e74a000 -        0x19f880153  Foundation                              <C041F1D0-5EF1-30A3-BF96-830976173B56>  /System/Library/Frameworks/Foundation.framework/Foundation
+           0x1cc75d000 -        0x1cc7a3d17  libdispatch.dylib                       <8CDF4610-F6A5-39CB-94BF-687FE349A4BE>  /usr/lib/system/libdispatch.dylib
+           0x255b64000 -        0x255ba121b  libsystem_kernel.dylib                  <5A7DC6BE-551B-3B29-A928-A4079A90D4D2>  /usr/lib/system/libsystem_kernel.dylib
+
+
+Powerstats for:   lsd
+UUID:             49D328C8-6518-3070-9582-300424647BB0
+Path:             /usr/libexec/lsd
+Resource Coalition: 36 samples 179
+On Behalf Of:     32 samples installd [156] (20 samples originated by appstored [345], 12 samples originated by nsurlsessiond [178]), 2 samples UNKNOWN [590, 657] (2 samples originated by UNKNOWN [590, 657]), 1 sample installcoordinationd [294] (1 sample originated by appstored [345])
+Architecture:     arm64
+Pageins:          361 pages
+Start time:       2026-12-03 12:05:13.696 -0500
+End time:         2026-12-03 12:08:33.682 -0500
+Num samples:      36 (6%)
+Energy:           472.55 uWh
+Primary state:    31 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Utility, Requested Thread QoS Utility, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 36 samples Active
+Power Source:     36 samples on Battery, 0 samples on AC
+  35  ??? (libsystem_pthread.dylib + 2320) [0x19e1a6910]
+    35  ??? (libsystem_pthread.dylib + 4664) [0x19e1a7238]
+      35  ??? (libdispatch.dylib + 87728) [0x1cc7726b0]
+        35  ??? (libdispatch.dylib + 89228) [0x1cc772c8c]
+          35  ??? (libdispatch.dylib + 46192) [0x1cc768470]
+            35  ??? (libdispatch.dylib + 42768) [0x1cc767710]
+              35  ??? (libdispatch.dylib + 100980) [0x1cc775a74]
+                35  ??? (libdispatch.dylib + 105392) [0x1cc776bb0]
+                  35  ??? (libdispatch.dylib + 26368) [0x1cc763700]
+                    35  ??? (libdispatch.dylib + 114612) [0x1cc778fb4]
+                      35  ??? (CoreServices + 1078220) [0x1a4b3f3cc]
+                        35  ??? (CoreServices + 998544) [0x1a4b2bc90]
+                          35  ??? (CoreServices + 171488) [0x1a4a61de0]
+                            35  ??? (CoreServicesStore + 11204) [0x2247bdbc4]
+                              35  ??? (CoreServicesStore + 12256) [0x2247bdfe0]
+                                35  ??? (CoreServices + 166852) [0x1a4a60bc4]
+                                  35  ??? (CoreServices + 997680) [0x1a4b2b930]
+                                    35  ??? (CoreServicesStore + 110508) [0x2247d5fac]
+                                      35  ??? (CoreServicesStore + 78716) [0x2247ce37c]
+                                        35  ??? (CoreServicesStore + 86684) [0x2247d029c]
+                                          35  ??? (CoreServicesStore + 89196) [0x2247d0c6c]
+                                            35  ??? (CoreServicesStore + 89496) [0x2247d0d98]
+                                              35  ??? (libsystem_c.dylib + 55872) [0x1a5b79a40]
+                                                35  ??? (libsystem_c.dylib + 18392) [0x1a5b707d8]
+                                                  35  ??? (libsystem_c.dylib + 56076) [0x1a5b79b0c]
+                                                    35  ??? (libsystem_kernel.dylib + 29624) [0x255b6b3b8]
+                                                      18  <on behalf of installd [156] (originated by appstored [345])>
+                                                      12  <on behalf of installd [156] (originated by nsurlsessiond [178])>
+                                                      2   <on behalf of installd [156] (originated by appstored [345]), Effective Thread QoS Default>
+                                                      1   <on behalf of installcoordinationd [294] (originated by appstored [345])>
+                                                      1   <on behalf of UNKNOWN [590] (originated by UNKNOWN [590]), Effective Thread QoS Default, Requested Thread QoS Default>
+                                                      1   <on behalf of UNKNOWN [657] (originated by UNKNOWN [657]), Effective Thread QoS Default, Requested Thread QoS Default>
+  1   ??? (dyld + 21944) [0x19e0f35b8]
+    1   ??? (CoreServices + 1563000) [0x1a4bb5978]
+      1   ??? (CoreServices + 1563148) [0x1a4bb5a0c]
+        1   ??? (CoreFoundation + 908712) [0x19e344da8]
+          1   ??? (CoreFoundation + 243700) [0x19e2a27f4]
+            1   ??? (CoreFoundation + 239756) [0x19e2a188c]
+              1   ??? (CoreFoundation + 300960) [0x19e2b07a0]
+                1   ??? (libdispatch.dylib + 69700) [0x1cc76e044]
+                  1   ??? (libdispatch.dylib + 70516) [0x1cc76e374]
+                    1   ??? (libdispatch.dylib + 114612) [0x1cc778fb4]
+                      1   ??? (libdispatch.dylib + 7372) [0x1cc75eccc]
+                        1   ??? (CoreFoundation + 639900) [0x19e30339c]
+                          1   ??? (CoreFoundation + 640724) [0x19e3036d4]
+                            1   ??? (CoreServices + 1565316) [0x1a4bb6284]
+                              1   ??? (CoreServices + 625620) [0x1a4ad0bd4]
+                                1   ??? (CoreServices + 1565392) [0x1a4bb62d0]
+                                  1   ??? (CoreServices + 988144) [0x1a4b293f0]
+                                    1   ??? (CoreServices + 997680) [0x1a4b2b930]
+                                      1   ??? (CoreServicesStore + 110508) [0x2247d5fac]
+                                        1   ??? (CoreServicesStore + 78716) [0x2247ce37c]
+                                          1   ??? (CoreServicesStore + 86684) [0x2247d029c]
+                                            1   ??? (CoreServicesStore + 89196) [0x2247d0c6c]
+                                              1   ??? (CoreServicesStore + 89496) [0x2247d0d98]
+                                                1   ??? (libsystem_c.dylib + 55872) [0x1a5b79a40]
+                                                  1   ??? (libsystem_c.dylib + 18392) [0x1a5b707d8]
+                                                    1   ??? (libsystem_c.dylib + 56076) [0x1a5b79b0c]
+                                                      1   ??? (libsystem_kernel.dylib + 29624) [0x255b6b3b8]
+                                                        1   <Effective Thread QoS Default, Requested Thread QoS Default>
+
+  Binary Images:
+           0x100c60000 -                ???  lsd                     <49D328C8-6518-3070-9582-300424647BB0>  /usr/libexec/lsd
+           0x19e0ee000 -        0x19e1a5737  dyld                    <D3F59B02-EE07-371B-B091-3F150A078ED8>  /usr/lib/dyld
+           0x19e1a6000 -        0x19e1b2247  libsystem_pthread.dylib <694C772A-A9F8-3AC0-9417-7C304043A771>  /usr/lib/system/libsystem_pthread.dylib
+           0x19e267000 -        0x19e749777  CoreFoundation          <9426FC9A-B36C-3096-B836-D17D6744A75B>  /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+           0x1a4a38000 -        0x1a4c84fdf  CoreServices            <51E9D14E-5DB6-374F-9908-C95386D54C0D>  /System/Library/Frameworks/CoreServices.framework/CoreServices
+           0x1a5b6c000 -        0x1a5becfeb  libsystem_c.dylib       <28AF3269-1C11-3E0E-A0DE-3C428D05CEE6>  /usr/lib/system/libsystem_c.dylib
+           0x1cc75d000 -        0x1cc7a3d17  libdispatch.dylib       <8CDF4610-F6A5-39CB-94BF-687FE349A4BE>  /usr/lib/system/libdispatch.dylib
+           0x2247bb000 -        0x2247f1277  CoreServicesStore       <2C67955F-EBF1-3990-8FD4-AA5181DEE5C4>  /System/Library/PrivateFrameworks/CoreServicesStore.framework/CoreServicesStore
+           0x255b64000 -        0x255ba121b  libsystem_kernel.dylib  <5A7DC6BE-551B-3B29-A928-A4079A90D4D2>  /usr/lib/system/libsystem_kernel.dylib
